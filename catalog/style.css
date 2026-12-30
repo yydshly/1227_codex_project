@@ -1,0 +1,86 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; --ink: #162e3d; --paper: #f8f6f1; --blue: #175b74 }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 "Microsoft YaHei", "PingFang SC", sans-serif }
+.wrap { width: min(1180px, 88%); margin: auto }
+a { color: inherit; text-decoration: none }
+button, input { font: inherit; color: inherit }
+button { border: 0; background: none; cursor: pointer; padding: 0 }
+:focus-visible { outline: 3px solid #d98f46; outline-offset: 4px }
+h1, h2, h3 { font-family: "STSong", "Songti SC", "SimSun", serif; line-height: 1.35; text-wrap: balance }
+header { color: white; background: #061b30; position: relative; isolation: isolate }
+header::before {
+  content: ""; position: absolute; inset: 0 0 0 auto; z-index: -1;
+  aspect-ratio: 2.47; height: 100%; max-width: 100%;
+  background: linear-gradient(90deg,#061b30,#061b30b8 18%,#061b3010 58%),
+    linear-gradient(0deg,#05172a80,transparent 40%),
+    url("../projects/002-the-sea-at-eight/assets/roof.jpg") right 45% / cover no-repeat
+}
+.mast, .tools, nav, .brand, label { display: flex; align-items: center }
+.mast, .tools { justify-content: space-between }
+.mast { height: 68px; font: 14px Arial,sans-serif; border-bottom: 1px solid #ffffff42 }
+.brand { gap: 14px; letter-spacing: .22em }
+.brand b { color: #fad49e; font: 25px Georgia; letter-spacing: .09em }
+.brand span { border-left: 1px solid #ffffff5e; padding-left: 15px }
+.hero { position: relative; padding: 50px 0 61px }
+h1 { margin: 0 0 20px; font-size: clamp(38px,4vw,62px); letter-spacing: .055em }
+.hero p { margin: 0; color: #e1ebef; line-height: 1.9; letter-spacing: .04em }
+.still { position: absolute; right: 0; bottom: 20px; font-size: 13px; text-shadow: 0 1px 6px #000 }
+header a:hover { text-decoration: underline }
+.tools { margin: 31px 0 26px; gap: 18px; flex-wrap: wrap }
+nav { gap: clamp(15px,2.6vw,38px) }
+nav button { font-weight: bold; padding: 6px 0; color: #566467; border-bottom: 2px solid transparent }
+sup { font: 12px Georgia; margin-left: 5px }
+nav button:hover, [aria-pressed=true] { border-color: var(--blue); color: var(--blue) }
+label { gap: 10px; border: 1px solid #bfc8c6; padding: 8px 14px; border-radius: 30px }
+label:focus-within { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) }
+label svg { width: 18px; flex-shrink: 0 }
+input { outline: none !important; border: 0; background: transparent; width: 100%; min-width: 0; font-size: 14px }
+#count { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+#grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 44px 26px }
+.card div { aspect-ratio: 16/9; background: #162636; overflow: hidden; border-radius: 5px }
+.card img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .3s }
+.card img.portrait { object-fit: contain }
+.card[href="#010"] div { background: white }
+.card:hover img { transform: scale(1.03) }
+small { display: block; margin-top: 15px; font-size: 12px; color: var(--blue); letter-spacing: .02em }
+h2 { font-size: clamp(22px,1.8vw,30px); margin: 8px 0 }
+.card p { font-size: 15px; margin: 0; color: #49565b }
+.card:hover h2 { color: var(--blue) }
+footer.wrap { border-top: 1px solid #c7cfcc; margin-top: 56px; padding: 22px 0 34px; font-size: 13px; color: #536669 }
+#empty { padding: 55px 0 }
+#empty button, #related { color: var(--blue); text-decoration: underline; text-underline-offset: 5px }
+body:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; border-radius: 10px; padding: 0; width: min(740px,94vw); max-width: 94vw; max-height: 90dvh; color: inherit; background: var(--paper); overscroll-behavior: contain }
+dialog::backdrop { background: #071726c9 }
+form { position: sticky; z-index: 2; top: 14px; height: 0; text-align: right; margin: 0 14px }
+form button { width: 40px; height: 40px; border-radius: 50%; color: white; background: #152936ed; font: 28px/40px Arial }
+#art { display: block; background: var(--ink) }
+#art img { display: block; width: 100%; max-height: 45dvh; object-fit: contain }
+section { padding: 10px clamp(20px,4vw,50px) 40px }
+section h2 { font-size: 30px }
+section p { line-height: 1.95 }
+section h3 { margin: 30px 0 0; font-size: 21px }
+#copy p:first-child { color: var(--blue) }
+#related { display: inline-block; margin-top: 16px }
+@media (max-width: 960px) {
+  #grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  header::before { background-position: center, center, right 30% }
+  label { width: 195px }
+}
+@media (max-width: 700px) {
+  .wrap { width: 90% }
+  .mast { height: 52px }
+  .hero { padding: 87px 0 48px }
+  h1 { font-size: clamp(24px,6.7vw,38px); margin-bottom: 12px }
+  header::before { background: linear-gradient(0deg,#061b30 0%,#061b30af 47%,#061b3010 74%,#061b3095),
+    #061b30 url("../projects/002-the-sea-at-eight/assets/roof.jpg") 80% top / cover }
+  .hero p, .still { font-size: 13px }
+  .still { bottom: 11px; font-size: 11px }
+  .tools { margin: 18px 0; gap: 14px }
+  label { width: 100% }
+  nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 14px }
+  sup { margin-left: 2px; font-size: 10px }
+  #grid { grid-template-columns: minmax(0,1fr); gap: 30px }
+  section h2 { font-size: 25px }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover img { transform: none } }

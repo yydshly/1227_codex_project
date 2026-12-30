@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>游戏、短片与互动作品 · 1227</title>
+  <link rel="stylesheet" href="catalog/style.css">
+  <script defer src="catalog/data.js"></script>
+  <script defer src="catalog/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><b>1227</b><span>作品集</span></div>
+      <a href="https://github.com/yydshly/1227_codex_project">GitHub ↗</a>
+    </div>
+    <div class="wrap hero">
+      <h1>游戏、短片与互动作品</h1>
+      <p>一群角马怎样渡河，一头鲸怎样游进山谷。<br>从每个故事里，读懂一个创作选择。</p>
+      <a class="still" href="#002">题图　《让海来一趟》 ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <nav aria-label="项目类型"></nav>
+      <label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg>
+        <input type="search" placeholder="搜索作品或正文" aria-label="搜索作品或正文">
+      </label>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="grid"></div>
+    <div id="empty" hidden>没有找到匹配的项目。<button id="reset">查看全部</button></div>
+    <noscript>请启用 JavaScript，或直接阅读根目录的 README.md。</noscript>
+  </main>
+  <footer class="wrap">图文目录收录作品简介、创作手记与预览图。完整影片与游戏另行保存。</footer>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="关闭介绍" autofocus>×</button></form>
+    <div class="reader">
+      <a id="art" target="_blank" rel="noopener"><img alt=""></a>
+      <section>
+        <small></small>
+        <h2 id="title"></h2>
+        <div id="copy"></div>
+        <a id="related"></a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

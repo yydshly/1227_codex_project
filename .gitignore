@@ -1,0 +1,21 @@
+# 原始媒体、发行包和本地数据
+raw/
+renders/
+checks/
+publish/
+node_modules/
+__pycache__/
+.env
+.env.*
+*.sqlite*
+*.db
+*.log
+*.zip
+*.7z
+*.mp4
+*.mp3
+*.wav
+*.mov
+*.psd
+.DS_Store
+Thumbs.db
