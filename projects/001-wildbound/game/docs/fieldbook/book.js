@@ -5,8 +5,9 @@ const all = (s) => Array.from(document.querySelectorAll(s))
 const pad = (n) => String(n).padStart(2, '0')
 const press = (buttons, active) =>
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)))
+const sourceBase = one('meta[name="source-base"]')?.content || '../'
 const listFiles = (paths) =>
-  paths.map((path) => '<a href="../' + path + '" title="' + path + '">' + path + '</a>').join('')
+  paths.map((path) => '<a href="' + sourceBase + path + '" title="' + path + '">' + path + '</a>').join('')
 const worlds = [
   ['savanna', '非洲大迁徙', '角马一家跃过河流'],
   ['tundra', '冰雪远征', '极光下的驯鹿'],

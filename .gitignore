@@ -1,4 +1,5 @@
 # 原始媒体、发行包和本地数据
+/_site/
 raw/
 renders/
 checks/

@@ -24,7 +24,7 @@
 
 ## 项目归档
 
-[归档网页](index.html) · [交互与开发手册](game/docs/index.html) · [工程说明](game/README.md) · [历史测试](game/docs/验证记录.md) · [渡河实录](game/release/press/Crossing.mp4)
+[在线归档网页](https://yydshly.github.io/1227_codex_project/projects/001-wildbound/) · [交互与开发手册](https://yydshly.github.io/1227_codex_project/projects/001-wildbound/game/docs/) · [工程说明](game/README.md) · [历史测试](game/docs/验证记录.md) · [渡河实录](game/release/press/Crossing.mp4)
 
 **离线阅读**　[下载完整作品集](https://github.com/yydshly/1227_codex_project/archive/refs/heads/main.zip)，解压后双击 `projects/001-wildbound/index.html`。GitHub 文件页展示 HTML 源码。归档网页可以切换版本、带队方式和代数，手册收录 21 个交互步骤、实机影音和源码索引。
 

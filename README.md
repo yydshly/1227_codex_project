@@ -2,7 +2,7 @@
 
 带一群角马渡河，替山里的外婆请来一片海，或把雨伞往旁边挪一点。这里记录每个故事从想法变成画面、声音和操作的过程。
 
-[项目索引](#项目索引) · [下载图文目录](https://github.com/yydshly/1227_codex_project/archive/refs/heads/main.zip) · [收录新项目](#收录新项目)
+[在线作品集](https://yydshly.github.io/1227_codex_project/) · [《野渡》研究档案](https://yydshly.github.io/1227_codex_project/projects/001-wildbound/) · [项目索引](#项目索引) · [下载离线版](https://github.com/yydshly/1227_codex_project/archive/refs/heads/main.zip) · [收录新项目](#收录新项目)
 
 <a href="projects/001-wildbound/README.md"><img src="projects/001-wildbound/assets/cover.jpg" width="32%" alt="野渡"></a> <a href="projects/002-the-sea-at-eight/README.md"><img src="projects/002-the-sea-at-eight/assets/cover.jpg" width="32%" alt="让海来一趟"></a> <a href="projects/003-beyond-porcelain/README.md"><img src="projects/003-beyond-porcelain/assets/cover.jpg" width="32%" alt="瓷外有海"></a>
 
@@ -46,3 +46,7 @@
 3. 使用 Python 3.10 或更新版本运行 `python catalog/build.py`，再运行 `python catalog/build.py --check`。脚本从项目说明同步上表和离线目录，检查编号、图片和关联阅读。无需安装依赖。
 
 有独立归档网页时，将页面放在该项目的 `index.html`，在项目说明的简介正文之后单独写一行 `<!-- ARCHIVE:DETAILS -->`。此标记之后的长文仅供仓库阅读，作品集会在简介中显示归档入口。
+
+## 在线发布
+
+推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml) 会检查目录并发布。网页只包含作品集、归档、开发手册及其展示素材。若新增素材种类，请同步更新 [catalog/pages.py](catalog/pages.py)。本地可用 `python catalog/pages.py` 输出至全新的 `_site/`，再运行 `python -m http.server 8000 --bind 127.0.0.1 --directory _site` 预览。也可向脚本传入新的空路径。
