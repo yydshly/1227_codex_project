@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>野渡 WILDBOUND · 动物家族生存游戏</title>
+<meta name="description" content="跟着一只角马或母狮，在非洲草原与河谷湿地之间迁居。你今天做的选择，会变成孩子明天的本领。浏览器免费试玩。">
+<meta name="theme-color" content="#24160f">
+<meta property="og:title" content="野渡 · WILDBOUND">
+<meta property="og:description" content="在草原安家，带幼崽渡河，把走过的路传给下一代。">
+<meta property="og:image" content="./play/art/savanna.webp">
+<link rel="icon" href="play/art/mark.svg">
+<link rel="preload" as="image" href="play/art/savanna.webp">
+<link rel="preload" as="font" crossorigin href="play/fonts/brush.woff2">
+<link rel="stylesheet" href="field.css?v=@@BUILD@@">
+<script type="module" src="field.js?v=@@BUILD@@"></script>
+</head>
+<body data-version="@@VERSION@@" data-build="@@BUILD@@">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3Q6 1 8 2l14 9Q24 12 22 13L8 22Q6 23 6 21Z"/></symbol>
+<symbol id="mark" viewBox="0 0 64 58">
+<path d="M32 52C27 50 27 38 19 32L11 30 5 21 21 25C8 12 22 8 20 1 30 11 15 14 30 21M32 52C37 50 37 38 45 32L53 30 59 21 43 25C56 12 42 8 44 1 34 11 49 14 34 21M29 44H35M27 31l-3-2M37 31l3-2M32 23v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+<section class="hero" id="home" aria-label="野渡">
+<div class="horizon"><img id="land" src="play/art/savanna.webp" alt="夕阳下，母角马带着幼崽穿越浅滩" fetchpriority="high"></div>
+<div class="glow" aria-hidden="true"></div>
+<header class="mast wrap">
+<a class="brand" href="#home" aria-label="野渡首页"><svg><use href="#mark"/></svg><span>WILDBOUND</span></a>
+<nav id="nav"><a href="#field">游戏世界</a><button data-film>实机影像</button><a href="#news">更新记录</a><a href="#feedback">玩家反馈</a></nav>
+<a class="save" href="play/#saves"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3zM12 10v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>存档与迁移</a>
+<button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<div class="wrap lead">
+<div class="eyebrow"><span></span>动物世界 · 生存纪实</div>
+<h1>野渡</h1>
+<div class="roman" lang="en">WILDBOUND</div>
+<p>带它走过这片荒野。<br>总有一天，换它带领家族。</p>
+<div class="buttons"><a href="play/" class="cta" data-start><svg><use href="#play"/></svg>开始试玩</a><button data-film class="film"><i><svg><use href="#play"/></svg></i>观看实机<span>00:33</span></button></div>
+<div class="meta">@@NOTE@@</div>
+</div>
+<div class="base wrap">
+<a class="news-tease" href="#news"><b>V@@VERSION@@</b><span>@@NEWS@@</span><svg><use href="#arrow"/></svg></a>
+<div class="slider" role="group" aria-label="五章原画">
+<div class="plate" aria-live="polite"><small>原画　<span id="number">01</span> / 05</small><b id="place">非洲大迁徙</b></div>
+<button id="prev" aria-label="上一幅原画"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="下一幅原画"><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+</section>
+<section id="field" class="wrap chapter">
+<div class="heading"><div><div class="eyebrow"><span></span>THE FIELD JOURNAL</div><h2>从一段足迹开始</h2></div><p>选一支家族，或踏上一场迁徙。<br>下方均为游戏实机截图，点击可放大。</p></div>
+<div class="gallery">
+<article><button data-shot><img src="frames/opening.jpg" loading="lazy" alt="赤土带栗子站在金色草丛里，远处是斑马群"><em>01</em></button><h3>角马安家</h3><p>跟着斑马找到水潭。遇见狮子，是让同伴护住幼崽，还是一起冲向侧翼？</p></article>
+<article><button data-shot><img src="frames/lion.jpg" loading="lazy" alt="母狮穿过金色草场，潜行靠近斑马"><em>02</em></button><h3>母狮狩猎</h3><p>在草丛中压低身体。今天分给孩子的第一口肉，会让它有力气跟你学捕猎。</p></article>
+<article><button data-shot><img src="frames/cross-croc.jpg" loading="lazy" alt="母狮在水中折返，幼崽身后浮出鳄鱼"><em>03</em></button><h3>迁居湿地</h3><p>水纹正逆流靠近队伍。你愿意花掉多少体力，把落在最后的孩子带回岸上？</p></article>
+</div>
+<div class="trail"><div><h3>五章迁徙</h3><p>从草原、冰原到深海、天空和史前大地。进入游戏，选择「开始迁徙」。</p></div><a href="play/" data-start class="text-link">进入游戏 <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="notebook" id="news">
+<div class="wrap journal">
+<div><div class="eyebrow"><span></span>FIELD NOTES</div><h2>更新记录</h2><p id="status" role="status">当前版本　v@@VERSION@@</p><button id="check">检查更新</button></div>
+<div id="log">@@LOG@@</div>
+</div></section>
+<section id="feedback" class="wrap journal">
+<div><div class="eyebrow"><span></span>LETTERS</div><h2>玩家反馈</h2><p>哪一刻让你舍不得离开？<br>哪一步让你想放弃？</p><p>如果遇到故障，请告诉我们当时所在的区域、操作步骤和看到的现象。</p></div>
+<form id="letter" method="post" action="api/feedback">
+<div class="fields"><label>反馈类型<select name="category"><option value="feeling">游玩感受</option><option value="bug">故障与异常</option><option value="idea">改进建议</option><option value="other">其他</option></select></label>
+<label>发生位置<select name="scene"><option value="plain">非洲草原</option><option value="delta">河谷湿地</option><option value="migration">五章迁徙</option><option value="save">存档与迁移</option><option value="web">官网与加载</option><option value="other">其他</option></select></label></div>
+<label class="story">想说的话<textarea name="message" rows="5" placeholder="请写下具体经历，至少 5 个字。请勿填写联系方式或其他个人信息。" required minlength="5" maxlength="1000"></textarea></label>
+<div class="draft"><span id="draft"></span><button type="button" id="discard">清除草稿</button><output id="count">0 / 1000</output></div>
+<input type="text" name="address" class="empty" aria-hidden="true" tabindex="-1" autocomplete="off">
+<label class="consent"><input type="checkbox" name="consent" required><span>同意将反馈内容、分类及版本提交至本站，保留 90 天。<button type="button" data-private>隐私说明</button></span></label>
+<div class="submit"><button class="cta" type="submit">提交反馈<svg><use href="#arrow"/></svg></button><output id="response" role="status"></output></div>
+</form>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>WILDBOUND</a><span>© 野渡　·　v@@VERSION@@</span><a href="play/#saves">存档与迁移</a><button data-private>隐私说明</button><button data-guide>试玩须知</button></div></footer>
+<dialog id="viewer"><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="inside"></div></dialog>
+<template id="privacy"><h2>隐私说明</h2><p>游戏进度和偏好保存在当前浏览器，本站不上传家族存档。清除站点数据、换设备或更换域名都可能让本机档案无法读取。请先通过「存档与迁移」导出备份。</p><p>未提交的反馈草稿保存在这台设备上，可以手动清除。提交后，服务器记录类别、场景、正文、版本、提交时间、随机请求标识和回执编号，用于排查问题和改进游戏。反馈保留 90 天。请勿填写姓名、联系方式或账号密码。</p><p>本应用短时使用网络地址限制重复提交，不将其写入反馈数据库。网络接入和托管服务可能产生访问日志。本站无第三方广告和分析脚本。</p></template>
+<template id="guide"><h2>试玩须知</h2><p>@@NOTE@@。建议使用支持 WebGL 2 的现代浏览器。首次启动需联网加载资源。画面卡顿时，在游戏设置里将画质调为「流畅」。</p><p>点小地图看本区，按 N 看两岸。用 WASD 或点地面移动，E 互动，J 冲撞或侧闪，K 追击，Z 切换家族协作，I 照护。</p><p>进度保存在当前浏览器。通过主菜单「存档与迁移」导出全部进度，之后可在兼容的 Windows 客户端中导入，确认预览后再恢复。暂未接入 Steam 云存档。</p></template>
+</body>
+</html>

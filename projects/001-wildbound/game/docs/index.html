@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#231c15" />
+    <title>野渡 · 项目档案 | WILDBOUND 2.7.0</title>
+    <link rel="icon" href="../public/art/mark.svg" />
+    <link rel="stylesheet" href="fieldbook/style.css" />
+    <script defer src="fieldbook/book.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#flow">跳到交互流程</a>
+    <header class="mast">
+      <div class="wrap top">
+        <a class="brand" href="#cover" aria-label="野渡项目档案首页"
+          ><img src="../public/art/mark.svg" alt="" />Wildbound <span>项目档案</span></a
+        >
+        <nav aria-label="章节">
+          <a href="#flow">交互流程</a><a href="#logic">信息架构</a><a href="#history">设计沿革</a
+          ><a href="#media">影音记录</a><a href="#dev">开发交接</a>
+        </nav>
+        <span class="edition">v2.7.0</span>
+      </div>
+    </header>
+    <main>
+      <section id="cover" class="cover">
+        <img
+          id="art"
+          class="back"
+          src="../public/art/savanna.webp"
+          alt="非洲大迁徙章节原画，夕阳下角马和幼崽跃过河流"
+        />
+        <div class="wrap frame">
+          <div class="lead">
+            <div class="eyebrow">Wildlife &nbsp; / &nbsp; Interactive documentary</div>
+            <h1>野渡</h1>
+            <p>一部可以亲自参与的动物世界纪录片</p>
+            <div class="actions">
+              <a class="cta" href="#flow">查看交互流程 <span aria-hidden="true">↓</span></a>
+              <button type="button" class="watch" data-film><i></i> 渡河实录</button>
+            </div>
+          </div>
+          <div class="reel">
+            <div aria-live="polite">
+              <small id="folio">01 / 05</small><span id="art-name">非洲大迁徙</span><small>章节原画</small>
+            </div>
+            <button class="arrow prev" type="button" aria-label="上一幅原画"></button
+            ><button class="arrow next" type="button" aria-label="下一幅原画"></button>
+          </div>
+        </div>
+      </section>
+      <noscript
+        >请启用 JavaScript 查看互动图解，或直接阅读<a href="../README.md">仓库说明</a>和<a href="游玩指南.md"
+          >游玩指南</a
+        >。</noscript
+      >
+      <section id="flow" class="wrap chapter">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">01 &nbsp; / &nbsp; Player journey</div>
+            <h2>交互流程</h2>
+          </div>
+          <p>从一次捕猎到一个家族的延续。选一条路线，<br class="wide" />逐步查看操作、反馈和留下的变化。</p>
+        </div>
+        <div class="routes" role="group" aria-label="选择交互路线"></div>
+        <div class="walk">
+          <figure>
+            <button class="photo" id="stage" type="button" aria-label="放大当前步骤截图">
+              <img id="still" src="../release/press/lion.jpg" alt="母狮眺望草原" />
+            </button>
+            <figcaption><span id="caption"></span><span id="count"></span></figcaption>
+          </figure>
+          <div>
+            <div id="steps" role="group" aria-label="操作步骤"></div>
+            <div id="change" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="route-foot">
+          <div id="files"></div>
+          <button class="next-step" type="button">下一步 →</button>
+        </div>
+        <aside class="choice" aria-labelledby="choice-title">
+          <div>
+            <div class="eyebrow">Field note &nbsp; / &nbsp; 迁居事件</div>
+            <h3 id="choice-title">水纹逆流而上</h3>
+            <p>鳄鱼正逼近队尾，幼崽还没过深水。<br />让领队怎么走？</p>
+          </div>
+          <div>
+            <div class="options" role="group" aria-label="比较渡河的两种选择">
+              <button aria-pressed="true"><kbd>1</kbd> 收队绕过芦苇</button
+              ><button aria-pressed="false"><kbd>2</kbd> 带头冲过浅滩</button>
+            </div>
+            <div id="consequence" aria-live="polite">
+              <b>饱食 −6　亲密 +8</b>
+              <p>贴着芦苇走，鳄鱼错过了最后一双脚。</p>
+            </div>
+            <small>按游戏规则演示单次变化，可反复比较。此页不读写游戏存档。</small>
+          </div>
+        </aside>
+      </section>
+      <section id="logic" class="shade">
+        <div class="wrap chapter">
+          <div class="heading">
+            <div>
+              <div class="eyebrow">02 &nbsp; / &nbsp; Systems</div>
+              <h2>信息架构</h2>
+            </div>
+            <p>
+              官网负责入口、版本和反馈。游戏运行在玩家的设备上，<br
+                class="wide"
+              />自由生存和章节迁徙各自推进，共用一套存档管理。
+            </p>
+          </div>
+          <div class="chain">
+            <div>
+              <small>官网 &nbsp; /</small>
+              <h3>试玩 · 更新 · 反馈</h3>
+              <p>版本记录与实机短片<br />反馈单独进入服务端</p>
+            </div>
+            <div>
+              <small>主菜单 &nbsp; /play/</small>
+              <h3>选择一段旅程</h3>
+              <p>角马安家、母狮狩猎、开始迁徙<br />图鉴、手记、栖息地</p>
+            </div>
+            <div>
+              <small>两个模拟循环</small>
+              <h3>行动改变后续</h3>
+              <p>生存 30 Hz · 交班和两岸生态<br />迁徙 40 Hz · 章节与家族足迹</p>
+            </div>
+            <div>
+              <small>本机 &nbsp; /play/#saves</small>
+              <h3>保存与迁移</h3>
+              <p>角马、母狮、迁徙手记、途中进度<br />四项可打包导出</p>
+            </div>
+          </div>
+          <div class="lookup">
+            <h3>从玩法找到代码</h3>
+            <label
+              ><span>检索模块</span
+              ><input
+                type="search"
+                placeholder="搜索地点、动作、文件名…"
+                aria-label="搜索玩法、源码和测试文件"
+            /></label>
+          </div>
+          <div id="modules"></div>
+          <div class="endnote">
+            点击模块查看实现与验证文件。文件名均相对于仓库根目录，浏览器可能会下载源码。
+          </div>
+        </div>
+      </section>
+      <section id="history" class="wrap chapter">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">03 &nbsp; / &nbsp; Design journal</div>
+            <h2>设计沿革</h2>
+          </div>
+          <p>复盘开发时反复出现的六个问题。<br class="wide" />这些是设计取舍，玩家是否认可还需要观察。</p>
+        </div>
+        <div class="journal">
+          <article>
+            <small>01　方向</small>
+            <h3>除了向前走，还能做什么？</h3>
+            <p>
+              保留五章迁徙的节奏，在同一片草原补上两种自由生存。角马靠结伴和守巢活下来，母狮在追猎和照料幼崽之间分配时间。
+            </p>
+          </article>
+          <article>
+            <small>02　陪伴</small>
+            <h3>长大以后，谁来照顾谁？</h3>
+            <p>
+              幼崽从跟随到领路、赶猎和独猎。长辈能留守或合围。交班后让玩家操作自己带大的孩子，再在家族志里找到曾经的领队。
+            </p>
+          </article>
+          <article>
+            <small>03　长线</small>
+            <h3>第五代为什么还要回来？</h3>
+            <p>
+              前四代经历旱季学堂、小象归途、渡河安家和焦土新芽。之后按家族经历、旧约与生态压力组合支路。用不同选择的家族比较结果，避免只看代数。
+            </p>
+          </article>
+          <article>
+            <small>04　途中</small>
+            <h3>能跳过乏味的路，留下相遇吗？</h3>
+            <p>
+              第二代起安全长途可快行，家人顺路补给。第五代起沿途遇事可停下帮忙，也可赶路。白鹭在下一代或隔天可能带路，错过一天没有惩罚。
+            </p>
+          </article>
+          <article>
+            <small>05　空间</small>
+            <h3>过河以后，还是原来的家吗？</h3>
+            <p>
+              把渡口放进菜单和三级地图。用连续镜头、环境声、旁白和中途选择带全家上岸。另一岸暂停，返回时仍要面对之前留下的伤势与生态变化。
+            </p>
+          </article>
+          <article>
+            <small>06　发行</small>
+            <h3>从一个链接进来，如何再找到它们？</h3>
+            <p>
+              官网连接试玩、备份、反馈和版本说明。项目已在 X 分享试玩链接，目前没有可核对的转化数据。默认试玩到首次交班，继续多代需要兼容的完整版本。
+            </p>
+          </article>
+        </div>
+        <aside class="replay">
+          <div>
+            <div class="eyebrow">V2.6 &nbsp; / &nbsp; 历史复盘</div>
+            <h3>一条水道，三代之后</h3>
+          </div>
+          <p>
+            第一代在曲颈湾杀死了鳄鱼石尾。第三代再回到这条水道，新的占领者老桩已经出现。第四代接班时，小满保留了借力游水与侧击。这里能核对一次搏斗怎样改变后来遇见的对手，以及幼崽带走了什么。
+          </p>
+          <p>
+            这段经历来自隔离新档的脚本实玩。首轮发现任务完成后等待成长偏久，于是补上了穿浪练习提示。复测中三代都参与了练习。<a
+              href="验证记录.md"
+              >读当时的测试记录 ↗</a
+            >
+          </p>
+        </aside>
+      </section>
+      <section id="media" class="ink">
+        <div class="wrap chapter">
+          <div class="heading">
+            <div>
+              <div class="eyebrow">04 &nbsp; / &nbsp; In the field</div>
+              <h2>影音记录</h2>
+            </div>
+            <p>
+              上方封面展示五章原画。这里收录实际游戏画面、<br class="wide" />原声与官网验收截图，可放大查看。
+            </p>
+          </div>
+          <div class="gallery">
+            <button class="movie" data-film>
+              <img loading="lazy" src="../release/press/cross-croc.jpg" alt="" /><i></i
+              ><span>母狮一家 · 往返两岸<small>实机录屏　/　含游戏原声</small></span>
+            </button>
+            <button class="tile" data-view>
+              <img loading="lazy" src="fieldbook/media/delta-crest.jpg" alt="湿地洪峰" /><span>湿地洪峰</span>
+            </button>
+            <button class="tile" data-view>
+              <img loading="lazy" src="fieldbook/media/road-hunt.jpg" alt="夜间的沿途相遇" /><span
+                >沿途相遇</span
+              >
+            </button>
+            <button class="tile" data-view>
+              <img loading="lazy" src="fieldbook/media/lineage.jpg" alt="家族志的世代与成员" /><span
+                >家族志</span
+              >
+            </button>
+            <button class="tile mobile" data-view>
+              <img loading="lazy" src="fieldbook/media/cover390.jpg" alt="手机宽度下的官网首页" /><span
+                >移动端官网</span
+              >
+            </button>
+          </div>
+          <div class="listen">
+            <div>
+              <small>原声选听</small>
+              <h3 id="track">渡河旁白</h3>
+            </div>
+            <div class="sounds" role="group" aria-label="选择音轨">
+              <button data-audio="crossing" aria-pressed="true">渡河旁白</button
+              ><button data-audio="shallows" aria-pressed="false">浅滩水声</button
+              ><button data-audio="stalk" aria-pressed="false">潜行配乐</button
+              ><button data-audio="theme" aria-pressed="false">主菜单</button>
+            </div>
+            <audio
+              controls
+              preload="metadata"
+              src="../public/audio/crossing.mp3"
+              aria-label="原声音轨"
+            ></audio>
+          </div>
+          <p class="endnote" id="audioNote">
+            “河流的方向，也改变了这个家族的命运。”　原文件按每 7 秒一段存放六句旁白，实机按情境选取。
+          </p>
+        </div>
+      </section>
+      <section id="dev" class="wrap chapter">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">05 &nbsp; / &nbsp; Developer notes</div>
+            <h2>继续开发</h2>
+          </div>
+          <p>
+            以 v2.7.0 为起点。命令在项目根目录运行，<br class="wide" />Windows PowerShell 可把 npm 换成
+            npm.cmd。
+          </p>
+        </div>
+        <div class="dev-layout">
+          <div class="commands">
+            <h3>先把游戏跑起来</h3>
+            <p>
+              使用 Node.js 22.15 和锁文件安装依赖。开发页在本机 5192 端口，仅启动游戏。需要支持 WebGL 2
+              的浏览器。
+            </p>
+            <pre><code>npm ci
+npm run dev -- --port 5192 --strictPort</code></pre>
+            <h3>另开终端验证</h3>
+            <p>检查类型与运行规则，再生成静态站 dist/ 和单文件 release/野渡.html。单文件可直接打开。</p>
+            <pre><code>npm run typecheck
+npm test
+npm run build</code></pre>
+            <h3>构建含官网的网页试玩版</h3>
+            <p>
+              本轮验证使用 Python 3.10。按下列顺序生成并测试最新 ZIP。输出目录默认是 publish/，不要设到
+              checks/ 下。
+            </p>
+            <pre><code>python -m pip install -r requirements.txt
+python -m playwright install chromium
+npm run build:web
+npm run test:web</code></pre>
+            <p>
+              解压 Wildbound-Web-2.7.0.zip 至空目录，在其中运行 <code>node server.mjs</code>，访问
+              <code>http://127.0.0.1:8080/</code>。多代版改用
+              <code>npm run build:web -- --full</code>，随后重新验收。
+            </p>
+          </div>
+          <aside class="notes">
+            <h3>接手时先核对</h3>
+            <ol>
+              <li>
+                <b>这次验证到了哪里</b>独立副本通过类型检查、285
+                项自动测试、离线构建以及网页试玩版和完整版的验收。跨端用浏览器模拟完整版，未重测原生
+                WebView2。构建仍提示主脚本体积较大。
+              </li>
+              <li>
+                <b>升级前先保住进度</b>更换域名或设备前先导出家族。更新版本号时同步修改 package.json 和
+                site/notes.json，保留旧包与反馈库备份，按上线指南回滚。
+              </li>
+              <li>
+                <b>提交时别漏掉四份素材</b>release/press/ 下的 opening.jpg、lion.jpg、cross-croc.jpg 和
+                Crossing.mp4 是网页构建输入。保留 docs/fieldbook/，排除构建产物、私有配置、玩家来信和存档。
+              </li>
+              <li>
+                <b>哪些还没有完成</b>Steam
+                仍是打包准备，没有云存档。小游戏只有五章迁徙。尚无留存或渠道统计，先观察新玩家能否找到渡口、完成第一餐、在第二天续玩，再决定要扩展什么。
+              </li>
+            </ol>
+          </aside>
+        </div>
+        <div class="library">
+          <a href="../README.md">仓库首页</a><a href="游玩指南.md">游玩指南</a
+          ><a href="扩展说明.md">系统扩展</a><a href="验证记录.md">历代验证</a
+          ><a href="../design/README.md">美术与声音</a> <a href="版本回顾.md">历版玩法笔记</a
+          ><a href="../site/README.md">上线与回滚</a><a href="发行手册.md">渠道发行</a
+          ><a href="商店文案.md">商店文案</a><a href="../episodes/Wildbound/README.md">短片分镜</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>野渡　/　Wildbound　·　v2.7.0 项目档案</span><a href="#cover">返回顶部 ↑</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="modalTitle">
+      <div class="bar">
+        <span id="modalTitle"></span><button class="close" aria-label="关闭预览">×</button>
+      </div>
+      <div id="viewer"></div>
+    </dialog>
+  </body>
+</html>

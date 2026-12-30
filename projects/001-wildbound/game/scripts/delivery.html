@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1513">
+<title>野渡 · WILDBOUND ｜ 河谷湿地、自由草原与五境迁徙</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+<style>
+:root{color-scheme:dark;--paper:#fff4dd;--gold:#ffd186;--muted:#c2ae96;--line:#eccb962a;--bg:#171412;--song:"Songti SC",STSong,SimSun,serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:radial-gradient(1200px 720px at 20% 8%,#44271d70,transparent),var(--bg);color:var(--paper);font:15px/1.8 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+.wrap{width:min(91vw,1170px);margin:auto}
+header,nav,.title,.bar,footer,.logo,.actions,.code,.download,.row{display:flex;align-items:center}
+header,.title,.bar,footer,.row{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.logo{font:600 18px var(--song);gap:12px;letter-spacing:.12em}
+.logo i{font:normal 12px Georgia;letter-spacing:.26em;color:var(--gold)}
+.logo img{width:32px}
+nav{gap:29px;color:#dfcbb0;font-size:14px}
+nav a:hover,footer a:hover,.minor:hover,.code button:hover,.row a:hover{color:#fff}
+main{padding-top:42px}
+.hero{display:grid;grid-template-columns:1.62fr 1fr;align-items:center;gap:clamp(32px,4vw,72px)}
+.cover{position:relative;display:block;width:100%;overflow:hidden;border-radius:16px;box-shadow:0 16px 55px #0004}
+.cover img{aspect-ratio:1232/706;object-fit:cover}
+.play{position:absolute;left:4%;top:6%;padding:8px 17px;display:flex;align-items:center;gap:10px;border:1px solid #ffddad70;border-radius:30px;background:#211511bd;font-size:14px;color:#fff4dd;backdrop-filter:blur(12px)}
+.play:before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid var(--gold)}
+.play span{color:var(--gold);font:14px Georgia}
+.cover:hover .play{border-color:var(--gold);background:#23180ffd}
+.overline{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+h1{font:700 clamp(28px,2.8vw,42px)/1.4 var(--song);margin:14px 0 16px;letter-spacing:.04em}
+.blurb{color:#ddcbb6;line-height:2;max-width:26em}
+.actions{gap:22px;margin:1.65em 0 1.35em;flex-wrap:wrap}
+.primary{display:flex;gap:22px;align-items:center;justify-content:center;background:linear-gradient(110deg,#ffe4af,#edaa52);font-weight:bold;color:#321e0f;padding:12px 26px;border-radius:9px;font-size:17px}
+.primary:after{content:"";width:7px;height:7px;transform:rotate(45deg);border-top:2px solid;border-right:2px solid}
+.primary:hover{filter:brightness(1.08)}
+.minor{color:var(--gold);padding-block:5px;border-bottom:1px solid var(--line);font-size:14px}
+.code{gap:9px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.code button{font:14px/1.6 Consolas,monospace;color:#f6d8a8;letter-spacing:.01em;user-select:all}
+#state{font-size:12px;color:var(--gold)}
+details{margin-top:14px;color:#dbcab4;font-size:14px}
+summary{cursor:pointer;width:max-content;color:#e9c793}
+details p{padding:8px 0}
+section + section{margin-top:47px}
+.title{margin-bottom:19px;gap:10px}
+h2{font:700 24px/1.5 var(--song);letter-spacing:.08em}
+.title span,.row p,footer{color:var(--muted);font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+@media(min-width:791px){.strip.story{grid-template-columns:repeat(3,1fr)}}
+.strip button{display:block;text-align:left}
+.strip img{border-radius:9px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 5px 22px #0002}
+.strip button:hover img{outline:2px solid var(--gold);outline-offset:3px}
+.strip button:hover b{color:var(--gold)}
+.strip b{font-weight:500;font-size:14px;display:block;margin-top:8px}
+.strip em{font:italic 15px Georgia;color:var(--gold);margin-right:11px}
+#territories .title,#journey .title,#tracks .title,#echoes .title,#pride .title,#legacy .title{margin-bottom:10px;flex-wrap:wrap}
+#territories .story,#journey .story,#tracks .story,#echoes .story,#pride .story,#legacy .story{margin-top:18px}
+#territories p,#journey p,#tracks p,#echoes p,#pride p,#legacy p{color:#dfcbb0;max-width:65em}
+#legacy .guide{display:inline-block;color:var(--gold);font-size:14px;margin-top:10px}
+#legacy .guide:hover{color:white}
+.legacy-play{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.legacy-play a{background:#efbe78;color:#2f2118;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:bold}
+.legacy-play a+a{color:#ffe1b6;background:#563825;border:1px solid #95663c}
+.legacy-play a:hover{filter:brightness(1.15)}
+.legacy-play small{color:#dfcbb0}
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}
+.download{justify-content:space-between;border-top:1px solid var(--line);gap:12px;padding:21px 0}
+.download b{display:block;font-size:16px}
+.download small{display:block;color:var(--muted);font-size:13px}
+.download span{white-space:nowrap;color:var(--gold);font:14px Georgia}
+.download:hover b,.download:hover span{color:#fff}
+.row{border-top:1px solid var(--line);padding-top:20px;gap:15px}
+.row a{color:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 44px;gap:18px}
+dialog{color:var(--paper);background:#211b17;border:1px solid var(--line);border-radius:14px;width:min(95vw,1360px,calc((100dvh - 110px)*1.778));padding:0;overflow:hidden}
+dialog::backdrop{background:#090704e8}
+dialog img,dialog video{max-height:calc(100dvh - 106px);object-fit:contain}
+[hidden]{display:none!important}
+.bar{padding:10px 18px;gap:16px}
+.bar strong{margin-right:auto;font-size:14px}
+.bar button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1}
+.bar button:hover{background:#ffdd9930}
+@media(max-width:1020px){
+.hero{grid-template-columns:1.25fr 1fr;gap:28px}
+.actions{gap:16px;margin:16px 0}
+.primary{font-size:16px;padding:11px 18px}
+.strip{gap:13px}
+}
+@media(max-width:790px){
+.wrap{width:min(90vw,630px)}
+header{height:65px}
+.logo{font-size:16px;gap:8px}
+.logo img{width:27px}
+.logo i{font-size:10px;letter-spacing:.18em}
+nav{gap:15px;font-size:13px}
+nav a:first-child{display:none}
+#legacy p{font-size:14px}
+#legacy .title{flex-wrap:wrap;gap:2px 16px}
+main{padding-top:22px}
+.hero{grid-template-columns:1fr;gap:24px}
+.cover{border-radius:12px}
+.play{font-size:12px;padding:5px 11px;gap:7px}
+.play span{font-size:12px}
+.blurb{max-width:none;font-size:14px}
+h1{margin:8px 0 10px;font-size:clamp(25px,7vw,35px)}
+section + section{margin-top:37px}
+.strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+.strip button:first-child{grid-column:1/-1}
+.strip b{margin-top:5px;font-size:13px}
+h2{font-size:21px}
+.kits{grid-template-columns:1fr}
+.title{margin-bottom:15px}
+.title span{font-size:12px}
+.row,footer{flex-wrap:wrap}
+footer{padding-bottom:28px;margin-top:25px}
+.bar{gap:7px;padding:8px}
+.bar strong{font-size:13px}
+.bar button{width:34px;height:34px}
+}
+@media(max-width:374px){
+nav a[href="#seasons"]{display:none}
+.primary{padding:10px 14px;gap:12px}
+.actions{gap:15px}
+.minor{font-size:13px}
+.title span{display:none}
+.strip em{margin-right:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="./野渡.html"><img alt="" src="data:image/svg+xml;base64,@@ICON@@">野渡<i>WILDBOUND</i></a>
+  <nav><a href="#territories">猎场实机</a><a href="#seasons">草原家族</a><a href="#downloads">版本与源码</a></nav>
+</header>
+<main>
+<section class="hero" aria-label="试玩">
+  <button class="cover" aria-label="播放草原与湿地往返实机片段"><img alt="麦粒还在河心，鳄鱼已经接近了暮金" src="./press/cross-croc.jpg">
+    <span class="play">往返实机<span>2.5 · 33 秒</span></span></button>
+  <div class="intro">
+    <div class="overline">自由生存　 /　 非洲草原与河谷湿地</div>
+    <h1>猎场的记忆</h1>
+    <p class="blurb">那头狮子露出了侧腹。趁机反击，还是领着孩子撤走？选「角马安家」或「母狮狩猎」，按 N 看两岸的家园和渡口。</p>
+    <div class="actions"><a href="./野渡.html" class="primary">进入游戏</a><a class="minor" href="./野渡.html#family31">试玩第三十一代　›</a><a class="minor" href="./野渡.html#hunt">幼狮独猎　›</a></div>
+    <div class="code"><button id="prideMovie" style="font:inherit;color:#ffdc9c">▷　母狮狩猎</button><button id="plainsMovie" style="font:inherit;color:#ffdc9c">▷　角马安家</button><button id="actionMovie" style="font:inherit;color:#ffdc9c">▷　突袭与护崽</button><button id="family" style="font:inherit;color:#ffdc9c">▷　两代故事 · 1.3</button><button id="trailer" style="font:inherit;color:#ffdc9c">▷　五章预告 · 30 秒</button></div>
+    <div class="code">独立挑战 <button id="copy" title="复制路线码">WD1-AQ1-352110</button><span id="state" aria-live="polite">复制</span></div>
+    <details><summary>第一次怎么玩</summary><p>点小地图或按 M 看所在区域。点地名标记，点「前往」才动身。按 N 看世界地图，Y 迁居。猎手逼近时，Z 切换护幼或夹击，K 近身反击。等对手失衡再追击。脱险后靠近伤员按 I 疗伤。</p><p>选「母狮狩猎」，按空格潜行，点斑马的标牌，等「可猛扑」亮起按 J。点狮穴回家，按 E 分食。第一餐后用 F 让麦粒跟随。成长到 30% 可以赶猎，55% 可以独猎。按 T 让它出发，按 G 分配长辈去处。完成本代故事、喂养和试猎，等幼狮成年，回巢按 E 交班。</p><p>选「角马安家」，点击标牌或用 WASD 移动，拖动画面环顾四周。到左前方喝水、右前方采两份草都用 E。按 R 招募，F 安抚，J 冲撞。按 M 找巢址，按 G 给幼崽命名、选本领。栗子会记得一起喝过的水、吃过草的地方和击退猎手的经历。母狮、角马和五章迁徙各有独立存档。</p><p>两条草原路线都能按 L 看本代目标，点浅绿路标前往。和孩子一起到达后按 E 互动。领路找水后，点「陪幼崽追逐」或按 Q 玩追逐，等金圈出现再闪开。林地实践中等鬣狗进入 14 米内按 R。第二代有一头走失的小象等你护送。</p><p>想玩五章迁徙，点「开始迁徙」，选择角马和「短途」，再点「踏上旅途」。左右拖动或按 A、D 离开红区。遇到障碍，在起跳提示出现时按 J。在圆形猎场里用摇杆或 WASD 四面移动，按 J 冲撞。平时用 E 呼唤，F 安抚，空格聚拢，Shift 冲刺。剧情出现时，点选答案或按数字 1、2。带幼崽抵达，再点「让栗子领队」。遇到河流就往明亮的浅滩走。</p><p>想挑战相同地形，可以在出发页打开「每日同行」，粘贴路线码。挑战不触发剧情或传代。网页版使用支持 WebGL 2 的浏览器。Windows 版请完整解压后启动 Wildbound.exe。</p><a class="minor" href="./游玩指南.html">查看五章图文指南 →</a></details>
+  </div>
+</section>
+<section id="territories" aria-labelledby="atlas-title">
+<div class="title"><h2 id="atlas-title">这片猎场，孩子会记得</h2><span>2.6　·　地图与家族协防</span></div>
+<p>一头猎手倒下，河岸会安静一阵。野群渐渐回来，青草也消耗得更快。下一次带家人回来时，新的猎手可能已经占据了水边。</p>
+<div class="strip story">
+<button data-title="从南岸浅滩到回风渡，世界地图记下家族的迁居"><img src="./press/atlas-world.jpg" alt="草原和河谷湿地的世界地图"><b><em>认路</em>一张图看清两岸和渡口</b></button>
+<button data-title="狮子已经失衡。赤土带着伤，还要继续追击吗？"><img src="./press/atlas-flank.jpg" alt="角马和斑马合击狮子"><b><em>夹击</em>斑马绕到了裂耳的侧面</b></button>
+<button data-title="鳄鱼冲过头了，栗子还在岸边。现在追击，还是继续赶路？"><img src="./press/atlas-river.jpg" alt="栗子跟随赤土躲过了水下伏击"><b><em>反击</em>水里的猎手也会失衡</b></button>
+</div>
+</section>
+<section id="crossing" aria-labelledby="cross-title">
+<div class="title"><h2 id="cross-title">渡口见</h2><span>2.5　·　双向迁居</span></div>
+<p>点「前往南岸浅滩」，抵达后确认迁居。河心遇险时，点选行动或按 1、2。上岸按 M 选巢，按 Y 带家人回去。下一趟可以跳过镜头，家人仍会等你做决定。</p>
+<div class="strip story">
+<button data-title="水纹逆流而上，鳄鱼逼近队尾"><img src="./press/cross-croc.jpg" alt="母狮和幼崽在水中遇到鳄鱼"><b><em>去程</em>绕进芦苇，还是迎着水花冲过去</b></button>
+<button data-title="暮金带麦粒走上回风渡"><img src="./press/cross-bank.jpg" alt="母女上岸，回风渡的浅水里开着睡莲"><b><em>落脚</em>在千羽湿地找一处家园</b></button>
+<button data-title="麦粒被冲向下游，暮金转身望向河心"><img src="./press/cross-calf.jpg" alt="回到草原的途中，幼狮落在队尾"><b><em>返乡</em>它还在努力抬头</b></button>
+</div></section>
+<section id="wetland" aria-labelledby="wet-title">
+<div class="title"><h2 id="wet-title">洪峰抵达前</h2><span>2.4　·　河谷湿地</span></div>
+<p>去南岸浅滩确认迁居。和旧群分食，能早些知道危险。赶走它们，巢里能多留一份储粮。带孩子向上游找去，决定低洲的下一场洪水。</p>
+<div class="strip story">
+<button data-title="榕根岛的旧群压低了头"><img src="./press/delta-guard.jpg" alt="金圈标出争地出手时机"><b><em>守土</em>等它逼近再出手</b></button>
+<button data-title="洪峰里的红色咬合线"><img src="./press/delta-crest.jpg" alt="鳄鱼在角马一家的行进方向上伏击"><b><em>过水</em>带孩子跃出红线</b></button>
+<button data-title="第二代在银线瀑看水线"><img src="./press/delta-gorge.jpg" alt="栗子和小雨抵达峡谷瀑布"><b><em>传承</em>追到上游，决定水往哪里去</b></button>
+</div>
+</section>
+<section id="journey" aria-labelledby="journey-title">
+  <div class="title"><h2 id="journey-title">从一根白羽开始</h2><span>2.3　·　白羽归来</span></div>
+<p>在自由草原安家，和幼崽一起探索，等它成长到 14% 且亲密达到 46。看见「跟去看看」，就能循白羽找到雏鸟。退到 4 至 11 米外静候四秒，或跟着它低飞的方向靠近。下一代或隔天再来，跟随白鹭找回水源或草地。没有签到期限。</p>
+  <div class="strip story">
+    <button data-title="和栗子一起停下脚步"><img src="./press/feather-watch.jpg" alt="小白鹭在树间试飞"><b><em>初遇</em>给它留出起飞的地方</b></button>
+    <button data-title="那只白鹭飞回来了"><img src="./press/feather-returned.jpg" alt="角马跟随白鹭找到红泥滩"><b><em>重逢</em>跟着白鹭去水边</b></button>
+    <button data-title="第八代的浅浅带冬青回家"><img src="./press/feather-eight-family.jpg" alt="冬青依偎在浅浅身边"><b><em>回家</em>这次换我来照顾你</b></button>
+  </div>
+  <p>试玩第三十一代，选「留下断后」，点浅绿路标。遇到小象，按 1 顶它上岸，或按 2 等母象抬头再按 E。也可以让它们留在身后。长途按 C 切换快行。按 G 安排顺路补给，幼狮会把独猎的收获带回来。</p>
+  <div class="legacy-play"><a href="./野渡.html#family31">和白野走向浅滩　›</a><small>独立试玩，离开前可导出存档</small></div>
+  <div class="strip story">
+    <button data-title="白野在浅滩停下脚步"><img src="./press/road-calf.jpg" alt="母狮靠近陷在泥里的幼象"><b><em>相助</em>把它顶上岸</b></button>
+    <button data-title="先前离队的棉花在途中回应"><img src="./press/road-voice.jpg" alt="金羽听见长辈熟悉的声音"><b><em>重逢</em>把认亲的声音教给夏云</b></button>
+    <button data-title="雨落下来，夏云独自追上了角马"><img src="./press/road-hunt.jpg" alt="夏云在雨夜扑向猎物"><b><em>分担</em>让孩子自己带回食物</b></button>
+  </div>
+</section>
+<section id="tracks" aria-labelledby="tracks-title">
+  <div class="title"><h2 id="tracks-title">从白野到金羽</h2><span>2.1　·　两代实机</span></div>
+  <p>选「留下断后」，带金羽到白鹭·旧辙。让瞪羚先走，湖岸能多蓄些水。让角马先走，草甸就有机会恢复。后来，长大的金羽在山火中找到了青苔下的泉水，带着自己的孩子白云，搬到暮色家园。</p>
+  <div class="legacy-play"><a href="./野渡.html#family31">带金羽走上象道　›</a><small>独立试玩，可导出进度，不覆盖你的家族</small></div>
+  <div class="strip story">
+   <button data-title="白野和金羽在白鹭·旧辙遇到两群野兽"><img src="./press/flock.jpg" alt="夜色里，母狮白野站在角马和瞪羚之间"><b><em>分流</em>走进青圈，按 R 呼引野群</b></button>
+   <button data-title="金羽带白云在山火中辨认水源"><img src="./press/moss.jpg" alt="金羽面前的枯根、青苔和白盐"><b><em>找水</em>找出青苔，停下来刨泉</b></button>
+   <button data-title="第三十二代抵达暮色家园"><img src="./press/newden.jpg" alt="金羽和白云来到两棵树下的新巢"><b><em>安家</em>在新巢把家族交给白云</b></button>
+  </div>
+</section>
+<section id="echoes" aria-labelledby="echoes-title">
+  <div class="title"><h2 id="echoes-title">白野接班之前</h2><span>2.0　·　家族志</span></div>
+  <p>这是一支从第十八代旧档走来的狮群。先在手记里点「月光·28 的往事」，顺着亲缘找回当年的选择。再带白野上路，绕到斑马身后，护送迷路的孩子，或迎着风沙挡在它前面。走完第一站，可以按 L 请亲人接手第二站。</p>
+  <div class="legacy-play"><a href="./野渡.html#family30">从第三十代出发　›</a><small>独立试玩，可导出进度，不覆盖你的家族</small></div>
+  <div class="strip story">
+   <button data-title="月光留下的往事"><img src="./press/lineage.jpg" alt="家族志中的亲缘与记忆"><b><em>缘起</em>沿着家族往事回看</b></button>
+   <button data-title="荆棘林里遇到的幼兽"><img src="./press/escort.jpg" alt="夕照中母狮在林地接近掉队的幼兽"><b><em>接回</em>让小家伙跟上你</b></button>
+   <button data-title="带白野引斑马归群"><img src="./press/drive.jpg" alt="白野跟着母狮绕到斑马身后"><b><em>归群</em>站到斑马身后的青圈</b></button>
+  </div>
+</section>
+<section id="pride" aria-labelledby="pride-title">
+  <div class="title"><h2 id="pride-title">琥珀的第一场独猎</h2><span>1.9　·　草原实机</span></div>
+  <p>试玩里，琥珀已经长到 96%。让小狄合围，按 T 送琥珀出猎。等猎物进入 24 米内，你可以按 R 低吼助攻。保持原地不动，镜头就会跟上幼狮。</p>
+  <div class="legacy-play"><a href="./野渡.html#hunt">接手这次狩猎　›</a><a download href="./Wildbound-Windows-x64.zip">下载 Windows 版 ↓</a><small>独立试玩，原有家族进度不变</small></div>
+  <div class="strip story">
+    <button data-title="小狄在巢边分享余粮"><img src="./press/nurse.jpg" alt="年迈的母狮在幼狮身旁低下头"><b><em>照料</em>长辈用存粮喂养孩子</b></button>
+    <button data-title="琥珀第一次扑向斑马"><img src="./press/solo.jpg" alt="琥珀从斑马侧面跃起，小狄在左边合围"><b><em>独猎</em>侧翼合围，幼狮跃起</b></button>
+    <button data-title="猎物带回家人身边"><img src="./press/return.jpg" alt="琥珀带着猎获的食物奔向母亲"><b><em>归队</em>这一餐，换它养家</b></button>
+  </div>
+</section>
+<section id="legacy" aria-labelledby="legacy-title">
+  <div class="title"><h2 id="legacy-title">第五至第十代 · 家族的约定</h2><span>1.8　·　自由生存实机</span></div>
+  <p>当年送回象群的豆芽，如今可能带着自己的孩子来找你。第五代起，家族守过的水源、草场上的火痕和上代的选择，都会改变幼崽这一路的遭遇。到了第十代，你会把故地留给万兽，还是把归途留给孩子？</p>
+  <div class="legacy-play"><a href="./野渡.html#family10">试玩第十代　›</a><a href="./野渡.html#family5">试玩第五代　›</a><small>独立试玩 · 可导出进度，不覆盖你的家族</small></div>
+  <div class="strip story">
+    <button data-title="豆芽认出了家族的应答"><img src="./press/echo.jpg" alt="成年豆芽在草丛里守望，小象正向母狮和幼狮伸出鼻子"><b><em>相认</em>回应三声长鸣</b></button>
+    <button data-title="雷暴中带孩子避开落雷"><img src="./press/storm.jpg" alt="一道闪电落在母狮左侧，母狮已跑进青圈"><b><em>避雷</em>赶在落雷前站稳</b></button>
+    <button data-title="第十代的约定"><img src="./press/stampede.jpg" alt="母狮和幼狮在青圈旁等待，野牛和角马从两侧奔过"><b><em>奔涌</em>在兽群间寻找缺口</b></button>
+  </div>
+  <a class="guide" href="./游玩指南.html">查看家族抉择与避险玩法 →</a>
+</section>
+<section id="seasons">
+  <div class="title"><h2>麦粒长大以后</h2><span>1.7　·　连续四代实机</span></div>
+  <div class="strip story">
+    <button data-title="送豆芽回家"><img src="./press/calf.jpg" alt="麦粒和小满在长牙林见到了豆芽的妈妈"><b><em>第二代</em>小象归途</b></button>
+    <button data-title="去河的另一边"><img src="./press/ford.jpg" alt="小满和赤耳沿着浅滩的石头渡河"><b><em>第三代</em>渡河安家</b></button>
+    <button data-title="火线前的新草"><img src="./press/fireline.jpg" alt="赤耳和月光两次给野棉谷送水，山火已经逼近"><b><em>第四代</em>焦土新芽</b></button>
+  </div>
+</section>
+<section id="pride">
+  <div class="title"><h2>麦粒的三堂课</h2><span>1.6　·　狩猎实机</span></div>
+  <div class="strip story">
+    <button data-title="跟在暮金身后"><img src="./press/meal.jpg" alt="暮金低头把猎物分给麦粒"><b><em>01</em>回巢分享第一餐</b></button>
+    <button data-title="等待下风"><img src="./press/stalk.jpg" alt="麦粒跟着暮金靠近水边的斑马"><b><em>02</em>看母亲伏击</b></button>
+    <button data-title="第一次独立捕猎"><img src="./press/trial.jpg" alt="暮金发出信号，麦粒从草丛中扑向一匹斑马"><b><em>03</em>麦粒自己扑出去</b></button>
+  </div>
+</section>
+<section id="plains">
+  <div class="title"><h2>草原的一天</h2><span>1.5　·　自由生存实机</span></div>
+  <div class="strip story">
+    <button data-title="水边结伴"><img src="./press/water.jpg" alt="切换广角，带斑马和栗子到琥珀潭喝水"><b><em>01</em>和斑马结伴</b></button>
+    <button data-title="家园里的赤土"><img src="./press/portrait.jpg" alt="在家园近距离跟拍赤土"><b><em>02</em>跟拍角马</b></button>
+    <button data-title="家园传承"><img src="./press/second.jpg" alt="长大的栗子成为了新领队"><b><em>03</em>栗子成为领队</b></button>
+  </div>
+</section>
+<section id="action">
+  <div class="title"><h2>带队脱险</h2><span>1.4　·　实机截图</span></div>
+  <div class="strip story">
+    <button data-title="限时抢收"><img src="./press/gather.jpg" alt="角马在圆场内收集补给"><b><em>01</em>限时收齐五份补给</b></button>
+    <button data-title="飞越倒木"><img src="./press/jump.jpg" alt="领队带着幼崽越过障碍"><b><em>02</em>看准时机起跳</b></button>
+    <button data-title="护住栗子"><img src="./press/defend.jpg" alt="角马在圆场里正面迎战狮子"><b><em>03</em>拦下三次扑击</b></button>
+  </div>
+</section>
+<section id="herd">
+  <div class="title"><h2>栗子的两次迁徙</h2><span>1.3　·　实机节选</span></div>
+  <div class="strip story">
+    <button data-title="第一次相遇"><img src="./press/share.jpg" alt="栗子在河床边等候长牙"><b><em>01</em>等一等那头老象</b></button>
+    <button data-title="狮群逼近"><img src="./press/danger.jpg" alt="长牙和角马面对狮群，等待玩家决定"><b><em>02</em>谁留在最后</b></button>
+    <button data-title="栗子带着麦穗认出了旧迹"><img src="./press/memory.jpg" alt="长大的栗子带着麦穗，在旧河床上认出象足印"><b><em>03</em>次年，重返旧河床</b></button>
+  </div>
+</section>
+<section id="worlds">
+  <div class="title"><h2>五境实景</h2><span>点击放大　·　实机截图</span></div>
+  <div class="strip">@@GALLERY@@</div>
+</section>
+<section id="downloads">
+  <div class="title"><h2>版本与源码</h2><span>WILDBOUND　/　v@@VERSION@@</span></div>
+  <div class="kits">@@KITS@@</div>
+  <div class="row"><p>网页、单文件和 Windows 均可自由生存。小游戏为迁徙模式开发工程，Steam 为预览配置。当前版本未接通真实广告或支付。</p>@@COMPLETE@@</div>
+</section>
+</main>
+<footer><span>野渡　·　中文单机版　/　本机存档</span><a href="./SHA256SUMS.txt">查看 SHA-256 文件校验值</a></footer>
+</div>
+<dialog aria-labelledby="caption" id="viewer">
+  <div class="bar"><strong id="caption"></strong><button id="prev" aria-label="上一张">‹</button><button id="next" aria-label="下一张">›</button><button id="close" aria-label="关闭">×</button></div>
+  <video controls playsinline preload="none" poster="./press/arrival.jpg" src="./press/Family.mp4" aria-label="野渡实机影片" hidden></video>
+  <img id="large" hidden alt="">
+</dialog>
+<script>
+const select = selector=>document.querySelector(selector)
+const viewer=select('#viewer'), photo=select('#large'), clip=select('video'), caption=select('#caption')
+const allPhotos=Array.from(document.querySelectorAll('.strip button'))
+let buttons=[]
+let current=-1
+function display(index){
+  current=index
+  const movie=index<0
+  select('#prev').hidden=select('#next').hidden=photo.hidden=movie
+  clip.hidden=!movie
+  if(movie){
+    const family=index===-2, action=index===-3, free=index===-4, pride=index===-5, crossing=index===-6
+    clip.poster=crossing?'./press/cross-croc.jpg':pride?'./press/lion.jpg':free?'./press/opening.jpg':action?'./press/attack.jpg':family?'./press/arrival.jpg':'./press/game-savanna.jpg'
+    clip.src=crossing?'./press/Crossing.mp4':pride?'./press/Pride.mp4':free?'./press/Savanna.mp4':action?'./press/Action.mp4':family?'./press/Family.mp4':'./press/Wildbound.mp4'
+    caption.textContent=crossing?'2.5 母狮往返渡河 · 自动操作实录，游戏原声':pride?'1.6 母狮狩猎 · 自动操作实录，游戏原声':free?'1.5 自由生存 · 自动操作实录节选，游戏原声':action?'1.4 动作实机 · 自动操作，省略部分路程，游戏原声':family?'两代实机 · 自动操作，省略部分路程，游戏原声':'野渡 · 五章实机预告'
+  }
+  else{
+    const item=buttons[index].querySelector('img')
+    photo.src=item.src
+    photo.alt=item.alt
+    caption.textContent=buttons[index].dataset.title+'　'+(index+1)+' / '+buttons.length
+  }
+  if(!viewer.open)viewer.showModal()
+  if(movie){clip.currentTime=0;clip.play().catch(()=>{})}
+}
+const turn=by=>display((current+by+buttons.length)%buttons.length)
+allPhotos.forEach(b=>b.onclick=()=>{buttons=Array.from(b.parentElement.querySelectorAll('button'));display(buttons.indexOf(b))})
+select('#trailer').onclick=()=>display(-1)
+select('#family').onclick=()=>display(-2)
+select('#actionMovie').onclick=()=>display(-3)
+select('#plainsMovie').onclick=()=>display(-4)
+select('#prideMovie').onclick=()=>display(-5)
+select('.cover').onclick=()=>display(-6)
+select('#prev').onclick=()=>turn(-1)
+select('#next').onclick=()=>turn(1)
+select('#close').onclick=()=>viewer.close()
+viewer.onclose=()=>clip.pause()
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+viewer.onkeydown=e=>{
+  if(current<0)return
+  if(e.key==='ArrowLeft')turn(-1)
+  if(e.key==='ArrowRight')turn(1)
+}
+const copy=select('#copy'),state=select('#state')
+let timer
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(copy.textContent);state.textContent='已复制'}
+  catch{
+    const range=document.createRange()
+    range.selectNodeContents(copy)
+    const sel=window.getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    state.textContent='已选中，可手动复制'
+  }
+  clearTimeout(timer)
+  timer=setTimeout(()=>state.textContent='复制',3500)
+}
+select('#state').onclick=()=>copy.click()
+</script>
+</body>
+</html>

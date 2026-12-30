@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172e28" />
+    <title>野渡 · 设计研究与项目归档</title>
+    <link rel="icon" href="game/public/art/mark.svg" />
+    <link rel="stylesheet" href="assets/archive.css" />
+    <script defer src="assets/routes.js"></script>
+    <script defer src="assets/archive.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <div class="wrap bar">
+        <a class="home" href="../../index.html#001"><span aria-hidden="true">←</span> 作品集 <i></i> 001</a>
+        <nav aria-label="项目目录">
+          <a href="#goal">项目目标</a><a href="#journey">版本演进</a><a href="#research">研究记录</a
+          ><a href="#next">后续方向</a>
+        </nav>
+        <a class="book" href="game/docs/index.html">交互与开发手册 ↗</a>
+      </div>
+    </header>
+    <main>
+      <section id="goal" class="hero">
+        <div class="wrap">
+          <div class="kicker">Wildbound &nbsp; / &nbsp; 设计研究档案</div>
+          <h1>野渡</h1>
+          <h2>一个家族，能记住多少代？</h2>
+          <p>
+            从带领一群动物穿过草原，到亲手养大下一代。我们想让玩家再次走到同一条河边时，认出自己曾经改变过的世界。
+          </p>
+          <div class="hero-links">
+            <a href="#research">查看三十代对照 <span>↓</span></a
+            ><a href="game/docs/index.html#flow">走一遍游戏流程 ↗</a>
+          </div>
+          <div class="label">非洲大迁徙　/　章节原画</div>
+        </div>
+      </section>
+      <div class="meta">
+        <dl class="wrap">
+          <div>
+            <dt>归档版本</dt>
+            <dd>v2.7.0 · 中文单人游戏</dd>
+          </div>
+          <div>
+            <dt>体验目标</dt>
+            <dd>让幼崽学会独立，让选择留到下一代</dd>
+          </div>
+          <div>
+            <dt>交付范围</dt>
+            <dd>五章迁徙 · 两支家族 · 两岸迁居</dd>
+          </div>
+          <div>
+            <dt>技术实现</dt>
+            <dd>TypeScript · Three.js</dd>
+          </div>
+        </dl>
+      </div>
+      <section id="journey" class="wrap chapter">
+        <div class="kicker">01 &nbsp; / &nbsp; Development</div>
+        <h2>从一趟迁徙，到一个家族</h2>
+        <p class="intro">
+          最初的问题很直接，路途再好看，一直走下去也会无聊。沿着版本回看，每一次改动给玩家多了什么决定。
+        </p>
+        <div class="periods" role="group" aria-label="选择开发阶段"></div>
+        <div class="story">
+          <figure>
+            <img id="frame" src="game/docs/fieldbook/media/danger.jpg" alt="迁徙队伍面临谁留在最后的选择" />
+            <figcaption id="frameText">迁徙故事 · 谁留在最后</figcaption>
+          </figure>
+          <article aria-live="polite">
+            <span id="version">1.1 — 1.4</span>
+            <h3 id="question">除了向前走，还能为谁停下？</h3>
+            <p id="decision">
+              保留五章迁徙。红区出现时要侧移，越过倒木要看时机，进入俯视猎场后要守队或抢收。故事把决定交回玩家手里。
+            </p>
+            <p id="effect">
+              遇险时选择谁留在队尾。抵达后翻看章节档案，下次再带同一家族出发，寻找上一趟留下的印记。
+            </p>
+            <a id="detail" href="game/docs/index.html#flow">查看交互流程 ↗</a>
+          </article>
+        </div>
+        <noscript
+          >启用 JavaScript 可切换六个阶段和逐代记录。完整文字说明见<a href="README.md">项目介绍</a
+          >。</noscript
+        >
+      </section>
+      <section id="research">
+        <div class="wrap chapter">
+          <div class="kicker">02 &nbsp; / &nbsp; Field study</div>
+          <h2>换了故事，还在走同一条路吗？</h2>
+          <p class="intro">
+            早期的三十代测试发现，即使章名不重复，玩家仍会回到相同的地点，连续做相似的动作。2.1
+            把目标拆成不同地形下的支路。以下对照来自当时的四轮角马模拟。
+          </p>
+          <div class="experiment">
+            <div class="compare-head">
+              <h3>第 11 至 30 代</h3>
+              <div id="strategy" role="group" aria-label="选择带队方式">
+                <button aria-pressed="true" data-team="solo">亲自带队</button>
+                <button aria-pressed="false" data-team="team">家人协作</button>
+              </div>
+            </div>
+            <div class="graphs">
+              <figure>
+                <figcaption>60 站中不同的地点 <small>越多，路线越分散</small></figcaption>
+                <div class="bars" id="places"></div>
+              </figure>
+              <figure>
+                <figcaption>19 次交班中动作重叠的次数 <small>越少，连续重复越少</small></figcaption>
+                <div class="bars" id="overlap"></div>
+              </figure>
+            </div>
+            <div class="scrub">
+              <label for="generation">翻到第 <output for="generation" id="num">12</output> 代</label>
+              <div class="move">
+                <button type="button" aria-label="上一代">−</button>
+                <input id="generation" type="range" min="11" max="30" value="12" step="1" />
+                <button type="button" aria-label="下一代">+</button>
+              </div>
+              <span class="legend"><i></i>与上一代重复的动作</span>
+            </div>
+            <div id="pair" aria-live="polite"></div>
+            <p id="result"></p>
+            <details>
+              <summary>数据是怎么得到的？</summary>
+              <p>
+                2.0 与 2.1 各取亲自带队、家人协作两条模拟路线。均从第一代出发，固定种子
+                42，跑到第三十一代开局。比较第 11 至 30 代的 60 个任务站，包含委托给家人的站点。2.0
+                每个固定地点只有一处，按地点名去重。2.1 按地图坐标去重，避免把改名误算成新地点。
+              </p>
+              <p>
+                相邻两代只要出现过一个相同的任务动作，这次交班就记一次重叠。第 11 代作为样本起点，不与第 10
+                代比较。同一代内动作的顺序不影响计数。
+              </p>
+              <p>
+                若再把相距不到 10 米的站点合并，2.1 的两条路线分别剩下 31 和 34
+                处。天气、资源与后续选择同时变化，不能单独归因于协作。模拟能揭示路线重复，无法说明真实玩家是否愿意回来。
+              </p>
+              <a href="assets/routes.js">查看逐代样本 ↗</a>　<a href="game/docs/验证记录.md"
+                >查看历史测试笔记 ↗</a
+              >
+            </details>
+          </div>
+          <div class="case">
+            <img
+              loading="lazy"
+              src="game/docs/fieldbook/media/delta-crest.jpg"
+              alt="千羽湿地的水下伏击与队伍预警"
+            />
+            <article>
+              <div class="kicker">现场记录 &nbsp; / &nbsp; v2.6</div>
+              <h3>两代之后，水道换了主人</h3>
+              <p>
+                从新档进入湿地，第一代在曲颈湾击杀鳄鱼石尾。第三代回来，老桩已经接管这条水道。第四代的小满则保留了借力游水和侧击。
+              </p>
+              <p>
+                这次浏览器实玩使用正常游戏时钟和隔离存档。第一轮发现孩子完成任务后仍要等待成长，补上穿浪练习提示后，第二轮的三代都参加了练习。
+              </p>
+              <a href="game/docs/index.html#media">看渡河实录与原声 ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="next" class="wrap chapter">
+        <div class="kicker">03 &nbsp; / &nbsp; Next study</div>
+        <h2>下一次打开，玩家想见谁？</h2>
+        <p class="intro">
+          当前网页试玩到首次交班，完整版支持后续世代。已在 X
+          分享过试玩链接，暂无可核对的转化或留存数据。下一轮先找出玩家真正牵挂的时刻。
+        </p>
+        <div class="plan">
+          <article>
+            <small>01　首次游玩</small>
+            <h3>看懂第一餐</h3>
+            <p>
+              让新玩家自己开始母狮路线，观察他们何时看懂潜行、猛扑与返巢。记录第一次犹豫的位置和完成第一餐的用时。
+            </p>
+          </article>
+          <article>
+            <small>02　主动探索</small>
+            <h3>找到另一岸</h3>
+            <p>
+              不提示快捷键，观察玩家如何找到渡口。上岸后，请他们说出刚才的选择改变了什么，再看是否会主动寻找返程。
+            </p>
+          </article>
+          <article>
+            <small>03　隔日回访</small>
+            <h3>记得哪位家人</h3>
+            <p>
+              在完整版本中，区分主动续玩与受邀复测。隔日询问幼崽的名字和上次没做完的事，记录玩家主动提起的家族记忆。
+            </p>
+          </article>
+        </div>
+        <div class="handoff">
+          <div>
+            <h3>重新接手这个项目</h3>
+            <p>版本 2.7.0 已通过 285 项自动测试、离线构建与网页包验收。原生 Windows 客户端未在归档时重测。</p>
+          </div>
+          <div>
+            <a href="game/docs/index.html#logic">按玩法找到源码 <span>↗</span></a
+            ><a href="game/docs/index.html#dev">本地运行与构建 <span>↗</span></a
+            ><a href="game/site/README.md">网页部署与回滚 <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="../../index.html#001">← 返回作品集</a><span>WILDBOUND　/　001</span
+        ><a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#271b19">
+  <meta name="description" content="在《野渡》中率领族群，跨越草原、冰雪与深海，寻找下一处家园。">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>野渡 · WILDBOUND</title>
+  <link rel="icon" href="./art/mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="game">
+    <div id="backdrop" aria-hidden="true"></div>
+    <canvas id="world" aria-label="迁徙世界"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <div id="screen"></div>
+    <div id="modal"></div>
+    <div id="live" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

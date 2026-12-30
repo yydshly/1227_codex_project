@@ -1,0 +1,396 @@
+.f-panel.p-world {
+  width: min(1110px, 100%);
+}
+.at-layers,
+.at-layers nav,
+.at-pin,
+.at-row {
+  display: flex;
+  align-items: center;
+}
+.at-layers {
+  gap: 1em;
+  margin-bottom: 0.9em;
+  font-size: 0.93em;
+}
+.at-layers strong {
+  color: #b5e9db;
+}
+.at-layers span {
+  margin-left: auto;
+  color: #e6c7a3;
+}
+.at-layers nav {
+  border: 1px solid #ffeab336;
+  padding: 3px;
+  border-radius: 2em;
+  background: #120d0b99;
+}
+.at-layers button,
+.at-pin button {
+  border-radius: 2em;
+  color: #ffeabb;
+  background: none;
+  padding: 0.58em 1em;
+  font-weight: bold;
+}
+.f-panel .at-layers button[aria-pressed='true'],
+.at-layers button[aria-pressed='true'] {
+  background: #ffd18a;
+  color: #422715;
+}
+.at-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  gap: 1.5em;
+  align-items: center;
+}
+.at-art {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #ffe4ad70;
+  display: block;
+}
+.at-names {
+  fill: #fff2ce;
+  stroke: #3b2919;
+  stroke-width: 4px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font: 700 23px var(--serif);
+  text-anchor: middle;
+}
+.at-names text {
+  paint-order: stroke;
+}
+.at-key {
+  font-size: 0.93em;
+  color: #ffe7bb;
+  margin: 1em 0;
+}
+.at-key small {
+  float: right;
+}
+.at-grid aside > small,
+.at-notes {
+  color: #c6d9bf;
+}
+.at-grid h3 {
+  font: 700 1.53em var(--serif);
+  margin: 0.22em 0 0.6em;
+}
+.at-area,
+.at-cross {
+  display: block;
+  width: 100%;
+  border: 1px solid #fbdeaa52;
+  background: #ffcf8012;
+  text-align: left;
+  padding: 0.82em 1em;
+  color: #fff1c6;
+  border-radius: 12px;
+  margin-top: 0.62em;
+}
+.at-area span {
+  float: right;
+  color: #f1d398;
+  font-size: 0.79em;
+}
+.at-grid small {
+  display: block;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.at-current {
+  background: #184d44aa;
+  border-color: #96dfc6aa;
+}
+.at-cross {
+  background: #ffd58d;
+  color: #492b18;
+  text-align: center;
+  font-weight: bold;
+}
+.at-grid button:hover,
+.at-row button:hover,
+.at-layers button:hover,
+.at-pin button:hover {
+  filter: brightness(1.17);
+  outline: 1px solid #ffe8aa;
+}
+.at-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4em 1em;
+  margin-top: 1em;
+  font-size: 0.88em;
+}
+.at-notes p {
+  border-top: 1px solid #ffe6ad30;
+  padding: 0.6em 0;
+  margin: 0;
+}
+.at-row {
+  gap: 0.3em;
+  align-items: stretch;
+}
+.at-row button + button {
+  width: 4em;
+  flex: none;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  padding: 0;
+  background: #38615377;
+  color: #e2f8d8;
+}
+.p-map .f-atlas {
+  width: min(100%, max(48vh, calc(94vh - 232px)));
+}
+.at-location {
+  position: absolute;
+  left: 50%;
+  top: -0.57em;
+  transform: translateX(-50%);
+  border: 1px solid #edcb915c;
+  white-space: nowrap;
+  font-size: max(11px, 0.8em);
+  padding: 0.22em 0.8em;
+  color: #ffebbc;
+  background: #352117ed;
+  border-radius: 1em;
+  line-height: 1.25;
+}
+.f-delta .at-location {
+  background: #144337;
+  color: #ceffed;
+}
+.f-game .at-pin {
+  position: absolute;
+  top: calc(var(--y) + 3.4em);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #133732ef;
+  border: 1px solid #8fc8bc;
+  border-radius: 2em;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.f-game .at-pin[hidden],
+.f-observing .at-pin {
+  display: none;
+}
+.at-pin button + button {
+  border-left: 1px solid #ffeab337;
+  padding-inline: 0.75em;
+}
+@media (max-width: 720px) {
+  .at-grid,
+  .at-notes {
+    grid-template-columns: 1fr;
+    gap: 0.45em;
+  }
+  .at-layers span,
+  .at-key small {
+    display: none;
+  }
+  .at-layers {
+    gap: 0.46em;
+    font-size: 0.86em;
+    justify-content: space-between;
+  }
+  .at-layers button {
+    padding: 0.68em 0.78em;
+  }
+  .at-grid aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.33em;
+  }
+  .at-grid h3,
+  .at-grid aside > small,
+  .at-grid .at-cross {
+    grid-column: 1/-1;
+    margin: 0.3em 0;
+  }
+  .at-area {
+    font-size: 0.88em;
+    padding: 0.58em;
+  }
+  .at-area span {
+    float: none;
+    display: block;
+  }
+  .at-key {
+    font-size: 0.77em;
+  }
+  .at-pin {
+    font-size: 11px;
+    top: 31% !important;
+  }
+  .at-location {
+    top: 0;
+    padding: 0.13em 0.35em;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .at-layers {
+    margin-bottom: 0.5em;
+    font-size: 12px;
+  }
+  .at-layers button {
+    padding: 0.35em 0.86em;
+  }
+  .p-map .f-atlas {
+    width: min(100%, calc(100vh - 149px));
+  }
+  .at-grid {
+    grid-template-columns: minmax(0, 1fr) 36%;
+    font-size: 12px;
+    gap: 1em;
+  }
+  .at-grid aside {
+    display: block;
+  }
+  .at-area span {
+    display: none;
+  }
+  .at-grid h3 {
+    font-size: 1.19em;
+  }
+  .at-grid .at-cross,
+  .at-area {
+    padding: 0.48em 0.8em;
+  }
+}
+
+.f-game .duel {
+  pointer-events: auto;
+  position: absolute;
+  right: var(--right);
+  bottom: calc(var(--bottom) + var(--btn) + 18px);
+  width: clamp(215px, 17vw, 294px);
+  font-size: 0.95em;
+  color: #fff4db;
+  border: 1px solid #eed49b87;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #1b0a0360;
+  background: linear-gradient(120deg, #41231efa, #1c1413f2);
+  overflow: hidden;
+}
+.f-game .duel [hidden],
+.f-game .duel[hidden],
+.f-observing .duel,
+.f-road-focus .duel {
+  display: none;
+}
+.duel-foe {
+  padding: 0.75em 1em 0.38em;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+.duel-foe i {
+  display: block;
+  overflow: hidden;
+  height: 5px;
+  border-radius: 4px;
+  background: #180908;
+  margin: 0.42em 0;
+}
+.duel-foe em {
+  display: block;
+  background: #fe8856;
+  height: 100%;
+  transition: width 0.15s;
+}
+.duel-foe small {
+  font-size: 0.93em;
+  font-weight: 500;
+  color: #ffdfad;
+}
+.duel-open .duel-foe em {
+  background: #ffd572;
+}
+.duel-open .duel-foe small {
+  color: #baf7d9;
+}
+.duel-orders {
+  display: flex;
+  gap: 4px;
+  padding: 0.32em;
+}
+.duel-orders button,
+.duel-report button,
+.duel > button {
+  padding: 0.72em 0.52em;
+  min-height: 36px;
+  flex: 1;
+  color: #fff6d8;
+  background: #483329;
+  font-weight: bold;
+  border-radius: 10px;
+  border: 1px solid #ffe8ad55;
+}
+.duel-orders button + button {
+  background: #d26441;
+}
+.duel-orders button:disabled {
+  color: #e4d1be;
+  background: #644338;
+}
+.duel kbd {
+  margin-left: 0.45em;
+}
+.duel > button {
+  width: 100%;
+  background: #1c4c40;
+  color: #d6f9de;
+}
+.duel-report {
+  border: 1px solid #f6cf9438;
+  background: #dcb7680e;
+  padding: 1em 1.2em;
+  border-radius: 14px;
+  margin-bottom: 1em;
+  line-height: 1.5;
+  color: #ffe9c2;
+  display: flow-root;
+}
+.duel-report p,
+.duel-report small {
+  margin: 0.35em 0;
+  display: block;
+  font-size: 0.92em;
+  color: #ecd2b7;
+}
+.duel-report button {
+  float: right;
+  margin-left: 0.4em;
+  padding: 0.55em 0.7em;
+  background: #245148;
+}
+@media (max-width: 900px), (max-height: 600px) {
+  .f-game .duel {
+    font-size: 12px;
+    width: 188px;
+    bottom: calc(var(--bottom) + 2 * var(--btn) + 15px);
+  }
+  .duel-foe {
+    padding: 0.5em 0.7em 0.18em;
+  }
+  .duel kbd {
+    display: none;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .f-game .duel {
+    bottom: calc(var(--bottom) + var(--btn) + 5px);
+    right: calc(var(--right) + var(--map) + 6px);
+    width: 162px;
+    font-size: 11px;
+  }
+  .duel-orders button {
+    min-height: 30px;
+    padding: 0.35em;
+  }
+}

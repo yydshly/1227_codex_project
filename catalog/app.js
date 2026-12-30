@@ -75,6 +75,12 @@ function read() {
   $('#art img').alt = p.alt + '，打开原图'
   $('.reader small').textContent = [p.number, p.kind, p.format].join('　·　')
   $('#copy').replaceChildren(element('p', p.summary))
+  if (p.archive) {
+    const link = element('a', '打开项目档案　↗')
+    link.className = 'archive'
+    link.href = p.archive
+    $('#copy').append(link)
+  }
   for (const block of p.body) {
     $('#copy').append(block.startsWith('## ') ? element('h3', block.slice(3)) : element('p', block))
   }

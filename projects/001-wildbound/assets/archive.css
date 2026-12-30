@@ -1,0 +1,762 @@
+@font-face {
+  font-family: Ink;
+  src: url(../game/public/fonts/brush.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Cinzel;
+  src: url(../game/public/fonts/cinzel.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  --forest: #172e28;
+  --paper: #f8f5ec;
+  --sand: #ffcf83;
+  --line: #d6d3c5;
+  --copper: #925322;
+  --serif: STZhongsong, 'Songti SC', SimSun, serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+dl,
+dd,
+figure,
+ol {
+  margin: 0;
+}
+body {
+  font:
+    16px/1.8 'Microsoft YaHei',
+    'PingFang SC',
+    system-ui,
+    sans-serif;
+  color: var(--forest);
+  background: var(--paper);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #d68038;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(86%, 1180px);
+  margin-inline: auto;
+}
+header,
+footer {
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 14px;
+}
+.bar,
+nav,
+.home,
+.hero-links,
+.periods,
+.compare-head,
+#strategy,
+.scrub,
+.move,
+.bars > div,
+footer .wrap,
+.handoff a {
+  display: flex;
+  align-items: center;
+}
+.bar,
+footer .wrap,
+.compare-head,
+.scrub,
+.handoff a {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 72px;
+  gap: 20px;
+}
+.home {
+  gap: 14px;
+  letter-spacing: 0.06em;
+}
+.home span {
+  font-size: 21px;
+}
+.home i {
+  height: 16px;
+  width: 1px;
+  background: #f5dfb477;
+}
+nav {
+  gap: clamp(20px, 3vw, 44px);
+}
+.book,
+.home span {
+  color: var(--sand);
+}
+.hero {
+  color: #fff6df;
+  background:
+    linear-gradient(90deg, #190e0cec 0%, #28100f99 34%, transparent 63%),
+    linear-gradient(0deg, #24100999, transparent 35%),
+    url('../game/public/art/savanna.webp') center 48% / cover;
+}
+.hero .wrap {
+  position: relative;
+  padding-block: clamp(54px, 5.2vw, 90px) clamp(60px, 5.6vw, 94px);
+}
+.kicker,
+.plan small,
+.story article > span,
+.case .kicker,
+#pair small {
+  color: var(--copper);
+  font:
+    600 13px/1.5 Cinzel,
+    system-ui;
+  letter-spacing: 0.13em;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-transform: uppercase;
+}
+.kicker:before {
+  content: '';
+  display: block;
+  width: 33px;
+  height: 1px;
+  background: currentColor;
+}
+.hero .kicker,
+#research .kicker,
+#pair small {
+  color: var(--sand);
+}
+h1 {
+  font:
+    normal clamp(112px, 9.25vw, 152px)/1.15 Ink,
+    var(--serif);
+  margin: 15px 0 12px;
+}
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+h2 {
+  text-wrap: balance;
+  font-size: clamp(31px, 3vw, 44px);
+  margin: 11px 0 14px;
+}
+.hero h2 {
+  font-size: clamp(25px, 2.1vw, 33px);
+}
+.hero p {
+  max-width: min(40%, 440px);
+  color: #fff2d9;
+  line-height: 1.95;
+  text-shadow: 0 1px 8px #150800;
+}
+.hero-links {
+  gap: 25px;
+  margin-top: 30px;
+  font-size: 15px;
+}
+.hero-links a:first-child {
+  background: var(--sand);
+  color: #392607;
+  padding: 11px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.hero-links span {
+  margin-left: 15px;
+}
+.hero-links a:first-child:hover {
+  background: #ffe3ac;
+  text-decoration: none;
+}
+.label {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-shadow: 0 2px 7px #1b1004;
+}
+.meta {
+  border-bottom: 1px solid var(--line);
+  background: #f0ede1;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1.38fr 1fr;
+  gap: 18px;
+  padding: 24px 0;
+}
+dt {
+  color: var(--copper);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+dd {
+  text-wrap: balance;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.chapter {
+  padding-block: 77px 85px;
+}
+p {
+  color: #505f53;
+  line-height: 1.94;
+}
+.intro {
+  max-width: 760px;
+}
+.periods {
+  justify-content: space-between;
+  border-bottom: 1px solid #c8c6b8;
+  margin-block: 32px;
+}
+.periods button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 5px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 600;
+}
+.periods span {
+  font:
+    15px Cinzel,
+    serif;
+  color: var(--copper);
+}
+.periods [aria-pressed='true'],
+.periods button:hover {
+  color: var(--copper);
+  border-bottom-color: var(--copper);
+}
+.story,
+.case {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.story figure {
+  position: relative;
+  align-self: start;
+}
+.story figure img,
+.case img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #14251a;
+}
+.story figcaption {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #526353;
+}
+h3 {
+  font-size: clamp(22px, 1.85vw, 29px);
+  margin: 9px 0 15px;
+}
+article p {
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+article a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--copper);
+  font-size: 15px;
+  font-weight: 600;
+}
+#research {
+  color: var(--paper);
+  background: var(--forest);
+}
+#research p {
+  color: #d3ddcf;
+}
+.experiment {
+  background: #203c34;
+  padding: 34px 4%;
+  margin-block: 35px 65px;
+  border: 1px solid #dbe7cb33;
+  border-radius: 8px;
+}
+.compare-head h3 {
+  margin: 0;
+}
+#strategy {
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid #e8f5d44a;
+  border-radius: 5px;
+}
+#strategy button {
+  padding: 7px 18px;
+  font-size: 14px;
+  border-radius: 3px;
+}
+#strategy button:hover {
+  background: #ffffff16;
+}
+#strategy [aria-pressed='true'],
+#strategy [aria-pressed='true']:hover {
+  color: var(--forest);
+  background: var(--sand);
+  font-weight: bold;
+}
+.graphs,
+#pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+}
+.graphs {
+  margin-block: 29px 30px;
+}
+.graphs figcaption {
+  font-size: 16px;
+}
+.graphs small {
+  color: #b8cdbc;
+  font-size: 12px;
+  margin-left: 12px;
+}
+.bars > div {
+  margin-top: 10px;
+  gap: 16px;
+  font-size: 14px;
+}
+.bars span {
+  font-variant-numeric: tabular-nums;
+}
+.line {
+  flex: 1;
+  background: #f9ecd817;
+  height: 10px;
+  border-radius: 2px;
+}
+.line div {
+  height: 100%;
+  border-radius: inherit;
+  background: #86b5a6;
+  transition: width 0.3s;
+}
+.bars > div + div .line div {
+  background: var(--sand);
+}
+.bars b {
+  width: 30px;
+  text-align: right;
+  font:
+    600 19px Georgia,
+    serif;
+}
+.scrub {
+  border-top: 1px solid #e5f3c633;
+  padding-block: 27px;
+  gap: 30px;
+}
+.scrub label {
+  white-space: nowrap;
+}
+output {
+  font:
+    bold 23px Georgia,
+    serif;
+  color: var(--sand);
+}
+.move {
+  gap: 15px;
+  flex: 1;
+  max-width: 560px;
+  min-width: 0;
+}
+.move button {
+  border-radius: 50%;
+  border: 1px solid #c9d1b980;
+  background: #112821;
+  font-size: 20px;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.move button:hover:enabled {
+  background: #355145;
+}
+input {
+  accent-color: var(--sand);
+  margin: 0;
+  min-width: 20px;
+  flex: 1;
+  cursor: pointer;
+}
+.legend {
+  font-size: 13px;
+  color: #d8e0d3;
+}
+.legend i,
+.repeat:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ffae73;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+#pair article {
+  border-top: 1px solid #e5f3c633;
+  padding: 20px 0 8px;
+}
+#pair h4 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+#pair p {
+  font-size: 14px;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  border-top: 1px solid #e5f3c626;
+}
+li strong {
+  font-weight: 500;
+}
+.repeat {
+  color: #ffc28f;
+}
+#research #result {
+  font-size: 15px;
+  color: #ffe2aa;
+}
+details {
+  margin-top: 23px;
+  padding-top: 15px;
+  border-top: 1px solid #e5f3c633;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+}
+details p {
+  margin: 10px 0;
+}
+.case {
+  grid-template-columns: 1fr 1.1fr;
+}
+.case a,
+details a {
+  color: var(--sand);
+}
+.plan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin-block: 35px 60px;
+}
+.plan article {
+  padding-top: 22px;
+  border-top: 1px solid #bcad92;
+}
+.plan h3 {
+  font-size: 24px;
+}
+.handoff {
+  display: grid;
+  grid-template-columns: 1fr 0.64fr;
+  gap: 10%;
+  padding: 35px 4%;
+  align-items: center;
+  background: #eae8da;
+  border-radius: 6px;
+}
+.handoff p,
+.handoff a {
+  font-size: 15px;
+}
+.handoff a {
+  padding-block: 7px;
+  border-bottom: 1px solid #cdc8b7;
+}
+footer .wrap {
+  padding-block: 25px;
+}
+footer span {
+  font:
+    13px Cinzel,
+    serif;
+  letter-spacing: 0.09em;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 90%;
+  }
+  .hero p {
+    max-width: 52%;
+  }
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .story,
+  .case {
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+  }
+  .periods button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .graphs small {
+    display: block;
+    margin-left: 0;
+  }
+  .scrub {
+    gap: 16px;
+  }
+  .hero {
+    background-position: 50% center;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .bar,
+  .book {
+    font-size: 13px;
+  }
+  .hero {
+    background-image:
+      linear-gradient(0deg, #1d110cec 4%, #27100c86 46%, transparent 79%),
+      url('../game/public/art/savanna.webp');
+    background-position: 46% 50%;
+  }
+  .hero .wrap {
+    padding-block: 177px 34px;
+  }
+  .hero p {
+    max-width: 400px;
+    font-size: 15px;
+  }
+  .hero h2 {
+    font-size: 24px;
+  }
+  h1 {
+    font-size: 87px;
+    margin: 8px 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .label {
+    top: 14px;
+    bottom: auto;
+    font-size: 11px;
+  }
+  .hero-links {
+    gap: 18px;
+    font-size: 14px;
+  }
+  .hero-links a:first-child {
+    padding: 10px 14px;
+  }
+  .hero-links span {
+    margin-left: 6px;
+  }
+  .meta dl {
+    gap: 13px;
+    padding-block: 18px;
+  }
+  dd {
+    font-size: 13px;
+  }
+  .chapter {
+    padding-block: 45px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  p {
+    font-size: 15px;
+  }
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-block: 24px;
+  }
+  .periods button {
+    justify-content: center;
+    gap: 6px;
+  }
+  .story,
+  .case,
+  .plan,
+  .handoff {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .plan {
+    margin-bottom: 24px;
+  }
+  .compare-head,
+  .scrub {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .compare-head h3 {
+    width: 100%;
+    font-size: 21px;
+  }
+  .experiment {
+    padding: 23px 5%;
+    margin-block: 25px 43px;
+  }
+  .graphs {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-block: 20px 24px;
+  }
+  .graphs small {
+    display: inline;
+    margin-left: 8px;
+  }
+  .bars > div {
+    margin-top: 5px;
+  }
+  .scrub {
+    padding-block: 18px;
+  }
+  .scrub label,
+  .legend {
+    font-size: 13px;
+  }
+  .move {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #pair h4 {
+    font-size: 17px;
+  }
+  #pair p {
+    font-size: 13px;
+    min-height: 4em;
+  }
+  li {
+    display: block;
+    font-size: 13px;
+  }
+  li span,
+  li strong {
+    display: block;
+  }
+  li span {
+    color: #b7c9c0;
+  }
+  .repeat:before {
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+  }
+  #pair small {
+    letter-spacing: 0.04em;
+    font-size: 11px;
+  }
+  footer span {
+    display: none;
+  }
+  .handoff {
+    padding: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .graphs small {
+    display: block;
+    margin: 0;
+  }
+}
+@media (max-width: 385px) {
+  .hero-links {
+    gap: 13px;
+    font-size: 13px;
+  }
+  .periods span {
+    display: none;
+  }
+  .hero h2 {
+    font-size: 21px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .line div {
+    transition: none;
+  }
+}

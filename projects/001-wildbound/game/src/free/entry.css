@@ -1,0 +1,171 @@
+.free-roam #overlay {
+  display: none;
+}
+.free-roam #screen {
+  touch-action: none;
+}
+.journey-doors {
+  width: min(84%, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(10px, 1.7vh, 20px);
+  margin: clamp(22px, 4.3vh, 52px) auto 0;
+  pointer-events: auto;
+}
+.home .journey-doors .primary {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font: 700 clamp(19px, min(1.68vw, 2.9vh), 32px)/1.1 var(--serif);
+  letter-spacing: 0.13em;
+  border-radius: 9px;
+}
+.home .free-door {
+  min-height: 3.65em;
+  padding: 0.5em 0.95em;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.free-door small {
+  display: block;
+  font:
+    500 max(11px, 0.575em)/1.2 'Microsoft Yahei UI',
+    sans-serif;
+  letter-spacing: 0.055em;
+  margin-top: 0.4em;
+  color: #734219;
+}
+.free-door .ico:first-child {
+  width: 1.4em;
+  height: 1.4em;
+}
+.home .journey-doors .embark {
+  min-height: 2.5em;
+  background: #301d17c7;
+  color: #ffdfaa;
+  border: 1px solid #eac48ea8;
+  box-shadow: 0 4px 15px #2d131326;
+  backdrop-filter: blur(6px);
+}
+.home .journey-doors .embark:hover {
+  background: #583020e0;
+  color: #fff2cc;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 680px) {
+  .journey-doors {
+    position: absolute;
+    width: min(72vw, 328px);
+    bottom: calc(var(--inset) + 57px);
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 11px;
+  }
+  .home .journey-doors .primary {
+    font-size: clamp(16px, 4.8vw, 21px);
+  }
+  .home .chapter {
+    bottom: calc(var(--inset) + clamp(235px, calc(18vw + 175px), 272px));
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .home .brand {
+    top: 42%;
+    left: 5%;
+    width: 35vw;
+  }
+  .home .han {
+    font-size: min(13vw, 27vh);
+  }
+  .home .journey-doors {
+    width: min(100%, 286px);
+    position: static;
+    transform: none;
+    margin: 3.8vh auto 0;
+    gap: 9px;
+  }
+  .home .journey-doors .primary {
+    font-size: clamp(14px, 2.12vw, 17px);
+  }
+  .home .chapter {
+    bottom: var(--inset);
+  }
+  .home .free-door {
+    padding: 0.5em 0.8em;
+  }
+}
+@media (max-height: 430px) and (max-width: 680px) and (min-aspect-ratio: 1/1) {
+  .home .brand h1 {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+  .home .brand {
+    inset: auto auto 58% 4%;
+    transform: translateY(50%);
+    width: 42vw;
+  }
+  .home .chapter {
+    left: auto;
+    right: 2%;
+    width: 48%;
+    bottom: 22%;
+    gap: 4px;
+  }
+  .home .library {
+    gap: 7vw;
+  }
+  .home .journey-doors .primary {
+    font-size: 14px;
+    min-height: 2.3em;
+  }
+  .free-door small {
+    font-size: 10px;
+  }
+}
+.home .plain-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.home .journey-doors .plain-pair .primary {
+  padding: 0.58em 0.15em;
+  letter-spacing: 0.075em;
+  min-height: 3.65em;
+  justify-content: center;
+  font-size: clamp(17px, min(1.52vw, 2.9vh), 27px);
+}
+.home .journey-doors .lion-door {
+  background: linear-gradient(#aa552c, #79361d);
+  color: #fff2ca;
+  box-shadow:
+    0 3px 0 #4f2515,
+    0 8px 20px #20101036,
+    inset 0 1px 0 #ffa862;
+  border: 1px solid #ffc373a6;
+}
+.home .lion-door small {
+  color: #ffe0aa;
+  display: block;
+  letter-spacing: 0.04em;
+  font:
+    500 max(11px, 0.6em)/1.25 'Microsoft Yahei UI',
+    sans-serif;
+  margin-top: 0.38em;
+}
+.home .journey-doors .lion-door:hover {
+  background: linear-gradient(#c06a30, #924224);
+}
+@media (max-height: 540px) {
+  .home .journey-doors .plain-pair .primary {
+    font-size: clamp(13px, 2.1vw, 17px);
+  }
+  .home .plain-pair {
+    gap: 6px;
+  }
+  .home .lion-door small,
+  .home .free-door small {
+    font-size: 10px;
+  }
+}

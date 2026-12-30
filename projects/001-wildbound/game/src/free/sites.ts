@@ -1,0 +1,42 @@
+import { riverX, type Site, type SiteKind } from './model'
+export function sites(): Site[] {
+  const list: Site[] = []
+  const add = (kind: SiteKind, name: string, x: number, z: number, r: number, stock = 100) => {
+    list.push({ id: list.length, kind, name, x, z, r, stock, active: false, seen: false })
+  }
+  add('pond', '琥珀潭', -10, 10, 8)
+  add('grass', '青穗坡', 6, 16, 5)
+  add('grove', '合欢树影', -17, 32, 7)
+  add('den', '双树家园', -27, 20, 6)
+  add('salt', '白盐洼', -34, -6, 4)
+  add('rock', '狮望台', 4, -24, 5)
+  add('well', '象足井', -46, -34, 6, 0)
+  add('grass', '星草坪', -38, -22, 6)
+  add('grove', '长牙林', -62, -41, 9)
+  add('pond', '芦影湖', -37, -66, 11)
+  add('grass', '露珠草甸', -9, -76, 8)
+  add('salt', '月牙盐地', 17, -57, 5)
+  add('den', '风石家园', -70, -54, 6)
+  add('grass', '花尾坡', -65, 14, 7)
+  add('salt', '干谷盐地', -76, 39, 4)
+  add('pond', '红泥滩', -50, 56, 10)
+  add('grove', '低语林', -36, 72, 9)
+  add('grass', '南风坡', -12, 58, 7)
+  add('den', '暮色家园', 9, 68, 6)
+  add('rock', '日落台', -72, -14, 6)
+  add('well', '白鹭井', 18, 41, 6, 0)
+  add('ford', '上游浅滩', riverX(-39), -39, 8)
+  add('ford', '南岸浅滩', riverX(24), 24, 8)
+  add('den', '雨季家园', 74, 24, 7)
+  add('grass', '野棉谷', 62, 7, 8)
+  add('rock', '巨象台', 68, 55, 6)
+  add('salt', '白沙盐滩', 62, 78, 5)
+  add('grass', '海棠草甸', 81, 68, 8)
+  add('grove', '荆棘林', 75, -23, 9)
+  add('pond', '翠羽湖', 69, -58, 13)
+  add('grass', '翡翠草原', 62, -77, 9)
+  add('salt', '河湾盐田', 19, 8, 4)
+  add('grass', '红草岭', 9, -47, 7)
+  add('grove', '紫荆树影', -19, -39, 7)
+  return list
+}

@@ -1,0 +1,451 @@
+/* The encounter clock takes over the route readout without moving the controls. */
+.action-brief {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9em, 3.2vw, 3.5em);
+  margin: 1em auto 0.5em;
+  color: #f5ddbd;
+  font-size: clamp(11px, 1.1vw, 16px);
+}
+.action-brief span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.action-brief .ico {
+  width: 1.23em;
+  color: var(--gold);
+}
+.action-brief + .go {
+  margin-top: clamp(8px, 1.6vh, 22px);
+}
+@media (max-width: 366px) {
+  .action-brief {
+    gap: 0.65em;
+  }
+  .action-brief span {
+    gap: 0.2em;
+  }
+}
+.playing:has(#live:not(:empty)) .hud:not(.in-arena) .encounter-help {
+  visibility: hidden;
+}
+.hud[data-action-mode] {
+  --accent: #ffdb8a;
+  --at-top: max(var(--gap), env(safe-area-inset-top));
+  --edge-bottom: max(var(--inset), env(safe-area-inset-bottom));
+}
+.hud[data-tone='warning'] {
+  --accent: #ffa781;
+}
+.hud[data-tone='safe'] {
+  --accent: #99f1cc;
+}
+.hud[data-tone='leap'] {
+  --accent: #ffe17f;
+}
+.hud[data-action-mode]:not([data-action-mode='route']) :is(.journey, .signal, .hint),
+.hud.has-feedback .signal,
+.hud.in-arena :is(.runstats, .kin-contact, .move, .climb),
+.hud:not(.in-arena) .film-caption:not(:empty) ~ .encounter-help {
+  visibility: hidden;
+}
+.hud[data-action-mode='route'] .encounter-clock,
+.hud:not(.in-arena) .arena-pad,
+.encounter-help:empty,
+.encounter-note:empty,
+.hud.in-arena .film-caption,
+.hud.in-arena .skills :not(.vault).skill,
+.hud.in-arena .runtools button:not([data-action='pause']),
+.hud[data-action-mode='rush'] .vault,
+.hud:not(.in-arena) .vault .ico:nth-child(2),
+.hud.in-arena .vault .ico:first-child {
+  display: none;
+}
+.encounter-clock,
+.encounter-note,
+.encounter-help {
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  text-align: center;
+  text-shadow:
+    0 1px 2px #220f09,
+    0 1px 6px #1e1420;
+  line-height: 1.5;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.encounter-clock {
+  top: var(--at-top);
+  min-width: clamp(264px, 26vw, 390px);
+  padding: 0.5em 1.4em 0.58em;
+  border-radius: 1.1em;
+  background: linear-gradient(90deg, #251a1a55, #271719cb 13%, #25171ac9 87%, #251a1a55);
+}
+.encounter-clock header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.encounter-clock b {
+  font: 700 1.19em/1.4 var(--serif);
+  letter-spacing: 0.08em;
+}
+.encounter-clock span {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffe3af;
+}
+.encounter-clock strong {
+  font:
+    700 1.27em/1.1 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  min-width: 3em;
+  text-align: right;
+}
+.encounter-clock > div {
+  position: relative;
+  height: 4px;
+  margin: 0.34em 0;
+  background: #fff7cc44;
+  border-radius: 10px;
+}
+.hud[data-action-mode='rush'] .encounter-clock > div,
+.hud[data-action-mode='barrier'] .encounter-clock > div {
+  height: 6px;
+  margin: 0.42em 0;
+}
+.hud.in-arena :is(#trialZone, #trialCursor),
+.hud[data-action-mode='barrier'] #trialBar {
+  display: none;
+}
+.hud[data-action-mode='rush'] #trialBar {
+  position: relative;
+  top: calc(100% + 3px);
+  height: 1px;
+  box-shadow: none;
+}
+#trialZone,
+#trialCursor {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  background: #7bdea9;
+  border-radius: inherit;
+}
+.hud[data-action-mode='rush'] #trialZone {
+  background: #eb6643;
+  height: calc(100% + 2px);
+}
+#trialCursor {
+  transform: translate(-50%, -50%);
+  height: 12px;
+  width: 8px;
+  background: #fffde9;
+  box-shadow:
+    0 0 0 1px #25120b77,
+    0 0 6px #25100788;
+}
+.encounter-clock i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: 0 center;
+  box-shadow: 0 0 8px var(--accent);
+}
+.encounter-clock p {
+  margin: 0;
+  font-size: 1.11em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+.encounter-help,
+.encounter-note {
+  padding: 0.5em 1.25em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, transparent, #26171acd 12%, #25171acd 88%, transparent);
+}
+.encounter-help {
+  bottom: var(--edge-bottom);
+  max-width: 38%;
+}
+.encounter-note {
+  top: max(19%, 128px);
+  font-weight: 700;
+  color: #c0ffe4;
+}
+.encounter-note.bad {
+  color: #ffc0a5;
+}
+.hud.in-arena .encounter-note {
+  top: auto;
+  bottom: calc(var(--edge-bottom) + 2.8em);
+  max-width: 55%;
+}
+.hud.in-arena .encounter-clock {
+  top: max(1.7vh, env(safe-area-inset-top));
+}
+.hud.in-arena .runtools {
+  top: max(2.45vh, env(safe-area-inset-top));
+}
+.hud.in-arena .skills {
+  bottom: var(--edge-bottom);
+  right: max(6vw, env(safe-area-inset-right));
+}
+.hud.in-arena .vault {
+  font-size: 1.15em;
+  height: clamp(64px, 11vh, 108px);
+  width: clamp(64px, 11vh, 108px);
+  background: linear-gradient(160deg, #ffe397, #e6903f);
+  border-color: #ffe2a2;
+  color: #411f18;
+}
+.hud.in-arena .vault .ico {
+  color: inherit;
+}
+.hud .vault.recovering {
+  background: #221418ac;
+  color: #ffe9c4;
+}
+.charge-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.vault:not(.recovering) .charge-ring {
+  display: none;
+}
+.hud[data-tone='leap'] .vault:not(.recovering) {
+  color: #341d10;
+  background: #ffdf89;
+  box-shadow:
+    0 0 0 3px #ffe6a288,
+    0 0 20px #ffd86b;
+  transform: scale(1.08);
+}
+.hud[data-tone='leap'] .vault .ico {
+  color: inherit;
+}
+.hud[data-action-mode='rush'][data-tone='warning'] [data-hold='left'],
+.hud[data-action-mode='rush'][data-tone='warning'] [data-hold='right'] {
+  border-color: #f3ab71;
+}
+.hud .arena-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: var(--edge-bottom);
+  left: max(5.3vw, env(safe-area-inset-left));
+  width: clamp(88px, 13.8vh, 144px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c100e99 34%, #1d141c70 53%, #321914b8 70%);
+  box-shadow: 0 2px 16px #210d1460;
+  border: 1px solid #ffe7bb91;
+  touch-action: none;
+  cursor: grab;
+}
+.arena-pad > * {
+  pointer-events: none;
+}
+.arena-pad > .ico {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  color: #ffdb90;
+}
+.arena-pad .ico:nth-child(1) {
+  top: 3%;
+}
+.arena-pad .ico:nth-child(2) {
+  right: 3%;
+}
+.arena-pad .ico:nth-child(3) {
+  bottom: 3%;
+}
+.arena-pad .ico:nth-child(4) {
+  left: 3%;
+}
+.arena-pad i {
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fff0be, #ffcc78);
+  box-shadow:
+    0 3px 10px #170b0970,
+    inset 0 -2px 2px #8e562e5c;
+  width: 40%;
+  aspect-ratio: 1;
+}
+.trial-results {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.5em;
+  font-size: 0.9em;
+  margin: 0 auto 0.8em;
+  color: #f8ddb8;
+}
+.trial-results span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.trial-results b {
+  color: var(--gold);
+  font-family: Georgia, serif;
+}
+.trial-results .ico {
+  width: 1.2em;
+}
+@media (max-width: 1000px) and (min-height: 521px) {
+  .hud[data-action-mode]:not(.in-arena) .encounter-help {
+    bottom: calc(var(--edge-bottom) + 80px);
+    max-width: 94%;
+  }
+}
+@media (max-width: 900px) {
+  .encounter-clock {
+    min-width: 30vw;
+    padding-inline: 1em;
+  }
+  .encounter-note {
+    top: 110px;
+  }
+}
+@media (max-width: 670px) {
+  .hud:not(.in-arena) .encounter-clock {
+    min-width: 0;
+    width: 49.5vw;
+    left: auto;
+    right: 10px;
+    transform: none;
+    padding: 0.6em 0.7em;
+    font-size: 11.5px;
+  }
+  .encounter-clock b {
+    font-size: 1.1em;
+    letter-spacing: 0;
+  }
+  .encounter-clock header {
+    gap: 0.2em;
+  }
+  .encounter-clock strong {
+    font-size: 1.18em;
+    min-width: 2.5em;
+  }
+  .encounter-clock p {
+    font-size: 1.1em;
+    letter-spacing: 0.02em;
+  }
+  .encounter-note {
+    top: calc(var(--at-top) + 126px);
+  }
+  .hud.in-arena .encounter-clock {
+    min-width: 64vw;
+    max-width: calc(100vw - 98px);
+  }
+  .hud.in-arena .encounter-help {
+    font-size: 12px;
+    max-width: 43%;
+    padding: 0.6em;
+  }
+  .hud.in-arena .encounter-note {
+    bottom: calc(var(--edge-bottom) + 102px);
+    max-width: 90%;
+  }
+  .hud.in-arena .arena-pad {
+    width: clamp(82px, 22vw, 114px);
+  }
+  .hud.in-arena .vault {
+    width: clamp(64px, 19vw, 90px);
+    height: clamp(64px, 19vw, 90px);
+  }
+  .trial-results {
+    font-size: 0.83em;
+  }
+}
+@media (max-width: 419px) {
+  .hud[data-action-mode]:not(.in-arena) .skills {
+    --btn: clamp(44px, 12.2vw, 50px);
+    gap: 4px;
+  }
+  .hud[data-action-mode]:not(.in-arena) .dpad {
+    --btn: clamp(42px, 12.7vw, 50px);
+    gap: 3px;
+  }
+  .hud[data-action-mode] .skill span {
+    letter-spacing: 0;
+  }
+  .hud.in-arena .encounter-help {
+    letter-spacing: 0;
+    max-width: 40%;
+  }
+  .hud.in-arena .encounter-note {
+    bottom: calc(var(--edge-bottom) + 84px);
+  }
+}
+@media (max-width: 359px) {
+  .hud:not(.in-arena) .encounter-clock {
+    font-size: 10.8px;
+    padding-inline: 0.6em;
+  }
+  .trial-results .ico {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .hud[data-action-mode] {
+    --edge-bottom: max(13px, env(safe-area-inset-bottom));
+  }
+  .hud.in-arena .encounter-clock {
+    min-width: 45vw;
+    padding: 0.26em 1.25em;
+  }
+  .hud.in-arena .encounter-clock > div {
+    margin: 0.2em 0;
+  }
+  .hud.in-arena .arena-pad {
+    width: clamp(64px, 15vh, 90px);
+  }
+  .hud.in-arena .vault {
+    width: clamp(56px, 13vh, 80px);
+    height: clamp(56px, 13vh, 80px);
+  }
+  .hud.in-arena .encounter-note {
+    bottom: calc(var(--edge-bottom) + 2.4em);
+    max-width: 55%;
+  }
+  .hud.in-arena .encounter-help {
+    max-width: 55%;
+    padding: 0.3em;
+  }
+  .hud[data-action-mode]:not(.in-arena) .encounter-help {
+    font-size: 11px;
+    max-width: 32%;
+    padding: 0.25em;
+  }
+  .hud[data-action-mode]:not(.in-arena) .encounter-note {
+    top: 88px;
+  }
+}

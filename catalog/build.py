@@ -9,7 +9,8 @@ START, END = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
 
 
 def read_project(folder):
-    blocks = (folder / "README.md").read_text("utf-8").strip().split("\n\n")
+    intro, separator, _ = (folder / "README.md").read_text("utf-8").partition("<!-- ARCHIVE:DETAILS -->")
+    blocks = intro.strip().split("\n\n")
     if len(blocks) < 7:
         raise ValueError(f"{folder.name}: 项目说明不完整")
     header, nav, meta, summary, image, *body = blocks
@@ -25,9 +26,15 @@ def read_project(folder):
     path = folder / cover[2]
     if not path.is_file() or not path.resolve().is_relative_to(folder.resolve()):
         raise ValueError(f"{folder.name}: 缺少预览图或图片路径越界")
-    return dict(slug=folder.name, number=title[1], title=title[2], kind=info[1],
+    item = dict(slug=folder.name, number=title[1], title=title[2], kind=info[1],
                 format=info[2], summary=summary, alt=cover[1], related=related[2],
                 relatedTitle=related[1], cover=path.relative_to(ROOT).as_posix(), body=body)
+    if separator:
+        archive = folder / "index.html"
+        if not archive.is_file() or not archive.resolve().is_relative_to(folder.resolve()):
+            raise ValueError(f"{folder.name}: 请检查归档网页")
+        item["archive"] = archive.relative_to(ROOT).as_posix()
+    return item
 
 
 def build(check):

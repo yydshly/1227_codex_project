@@ -1,0 +1,267 @@
+/* The road card shares the itinerary's reserved projection rectangle. */
+.f-game .f-itinerary:has(.f-pace:not([hidden])) {
+  width: max-content;
+  max-width: none;
+}
+.f-itinerary:has(.f-pace:not([hidden])) .f-task {
+  width: min(28vw, var(--card) + 2em);
+}
+.f-game .f-way {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  width: max-content;
+}
+.f-way:has(.f-pace:not([hidden])) .f-route {
+  gap: 0.34em;
+  padding-inline: 0.67em;
+}
+.f-way:has(.f-pace:not([hidden])) .f-route .ico:last-child {
+  display: none;
+}
+.f-game .f-pace {
+  border-radius: 2em;
+  min-height: 2.95em;
+  padding: 0.35em 0.7em;
+  gap: 0.33em;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #efe3d3;
+}
+.f-game .f-pace .ico {
+  transform: rotate(90deg);
+  width: 1em;
+  height: 1em;
+}
+.f-game .f-pace[aria-pressed='true'] {
+  border-color: #e7be8399;
+  background: #35231eeb;
+  color: #ffd99d;
+}
+.f-game .f-pace.running {
+  background: #603919f5;
+  border-color: #ffde9b;
+  color: #fff2c1;
+}
+.f-game .f-pace[hidden],
+.f-game .f-incident [hidden],
+.f-game .f-incident[hidden],
+.f-game.f-road-focus .f-markers,
+.f-game.f-on-road :is(.f-way, .f-task, .f-tracking, .f-center) {
+  display: none;
+}
+.f-game.f-on-road .f-itinerary {
+  width: clamp(228px, 21vw, 350px);
+  max-width: none;
+}
+.f-incident {
+  --accent: #ffdb96;
+  position: relative;
+  color: #fff4de;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid #ebc7887d;
+  background: linear-gradient(125deg, #392219f5, #20181aeb);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #19080830;
+  padding: 0.6em 0.85em 1em;
+  text-shadow: 0 1px 3px #321410;
+}
+.f-incident.won,
+.f-incident.ready {
+  --accent: #a6f8cb;
+  border-color: #95e2b492;
+}
+.f-incident.missed {
+  --accent: #ffab8e;
+}
+.f-road-heading {
+  display: flex;
+  gap: 0.52em;
+  align-items: center;
+  color: var(--accent);
+  min-height: 2.03em;
+}
+.f-road-heading strong {
+  font: 700 1.2em/1.35 var(--serif);
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+.f-road-sign {
+  display: flex;
+}
+.f-game .f-road-sign .ico {
+  width: 1.38em;
+  height: 1.38em;
+}
+.f-game .f-road-book,
+.f-game [data-free='road:pass'] {
+  color: #ffebce;
+  gap: 0.28em;
+  padding-inline: 0.65em;
+  min-height: 2.4em;
+  border-radius: 2em;
+  background: #eed2ab14;
+  font-size: 0.94em;
+  border: 1px solid #ffd69545;
+}
+.f-game .f-road-book {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+@media (pointer: fine) and (min-width: 1241px) and (min-height: 531px) {
+  .f-game .f-road-book {
+    display: none;
+  }
+}
+.f-game [data-free='road:pass'] .ico {
+  width: 0.83em;
+  height: 0.83em;
+}
+.f-road-line {
+  margin: 0.32em 0 0.12em;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+.f-road-options {
+  display: grid;
+  gap: 0.42em;
+  margin-top: 0.7em;
+}
+.f-game .f-road-options button,
+.f-game [data-free='road:act'] {
+  min-height: 2.9em;
+  padding: 0.38em 0.65em;
+  white-space: normal;
+  text-wrap: balance;
+  color: #ffebc4;
+  font-weight: 600;
+  line-height: 1.42;
+  background: #704425b8;
+  border-radius: 9px;
+  border: 1px solid #e9b86a91;
+}
+.f-road-options button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.f-game .f-road-options button + button {
+  background: #163e34de;
+  color: #c3f5dc;
+  border-color: #80c9a792;
+}
+.f-game .f-road-options button + button kbd {
+  color: inherit;
+  background: #0b281e9c;
+  border-color: #93cdad88;
+}
+.f-game [data-free='road:act'] {
+  margin-top: 0.7em;
+  width: 100%;
+}
+.f-game .f-incident.ready [data-free='road:act'] {
+  background: linear-gradient(120deg, #fff3ba, #ffd182);
+  color: var(--ink);
+  border-color: #ffecbd;
+}
+.f-road-time {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #ffdda133;
+}
+.f-road-time i {
+  background: var(--accent);
+  display: block;
+  height: 100%;
+  transform-origin: 0 0;
+}
+@media (max-width: 719px), (pointer: coarse) {
+  .f-game .f-pace,
+  .f-game [data-free='road:pass'] {
+    min-height: 32px;
+  }
+  .f-road-options button {
+    text-align: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 719px) and (min-height: 531px) {
+  .f-itinerary:has(.f-pace:not([hidden])) .f-task {
+    width: min(52vw, var(--card) + 2em);
+  }
+  .f-game.f-on-road .f-itinerary {
+    top: calc(var(--y) + 136px);
+    width: auto;
+    right: var(--right);
+  }
+  .f-on-road .f-sky {
+    display: none;
+  }
+  .f-game.f-on-road.alarmed > .f-alert {
+    top: auto;
+    height: max-content;
+    bottom: calc(var(--bottom) + clamp(79px, min(22vw, 17vh), 132px) + 48px);
+  }
+}
+@media (max-width: 719px), (max-height: 530px) {
+  .f-game .f-incident {
+    font-size: 12px;
+    padding: 0.43em 0.7em 0.76em;
+  }
+  .f-road-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.46em;
+  }
+  .f-game .f-road-options button,
+  .f-game [data-free='road:act'] {
+    min-height: 36px;
+    line-height: 1.32;
+    padding: 0.3em 0.48em;
+  }
+  .f-road-line {
+    margin-top: 0.2em;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 360px) and (min-height: 531px) and (max-height: 620px) {
+  .f-on-road .f-gauges {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.55em;
+  }
+  .f-game.f-on-road .f-itinerary {
+    top: calc(var(--y) + 113px);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .f-itinerary:has(.f-pace:not([hidden])) .f-task {
+    width: min(30vw, var(--card) + 2em);
+  }
+  .f-game .f-pace {
+    min-height: 2.45em;
+  }
+  .f-on-road .f-sky {
+    display: none;
+  }
+  .f-game.f-on-road .f-itinerary {
+    inset: var(--y) calc(var(--right) + 139px) auto calc(var(--x) + 165px);
+    margin-inline: auto;
+    width: auto;
+    max-width: 468px;
+  }
+  .f-game.f-on-road.alarmed > .f-alert {
+    top: auto;
+    bottom: calc(var(--bottom) + 10px);
+    left: 50%;
+    max-width: min(50vw, 100vw - var(--x) - var(--right) - 308px);
+  }
+}
+@media (max-height: 530px) and (min-width: 720px) and (pointer: fine) {
+  .f-game.f-on-road.alarmed > .f-alert {
+    max-width: min(430px, 100vw - var(--x) - var(--right) - 480px);
+    left: calc(50% - 2em);
+  }
+}

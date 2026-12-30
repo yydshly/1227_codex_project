@@ -1,0 +1,6 @@
+*
+!public
+!public/**
+!server.mjs
+!feedback.mjs
+!db.mjs
